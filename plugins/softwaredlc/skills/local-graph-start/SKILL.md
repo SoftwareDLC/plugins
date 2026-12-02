@@ -92,7 +92,13 @@ file, rather than passing it inline or as a heredoc:
   `{"id": "<uuid>", "type": "<node type>", "parentId": "<parent uuid>", "position": {"x": 0, "y": 0}, "data": {"data": {"label": "<name>", "description": "<what it does>"}, "meta": {}}}`
   (omit `parentId` for top-level nodes). A type's own fields go beside
   `label`, under the type's name: a `database` takes
-  `"database": {"type": "dynamodb"}`, whose `type` is its engine;
+  `"database": {"type": "dynamodb"}`, whose `type` is its engine. A
+  `function` that carries its `function` block needs both `name` and
+  `signatures`, which may be an empty list:
+  `"function": {"name": "chargeCard", "signatures": []}`. The reference
+  gives each type's required fields and every optional field's type
+  (`component.module_path` is a string, not a list), and the commit refuses
+  a field of the wrong type and names it;
 - `sdlc/edges/<uuid>.json`:
   `{"id": "<uuid>", "source": "<node uuid>", "target": "<node uuid>", "type": "standard", "data": {"data": {"type": "<relationship type>", "label": "<relationship type>"}}}`.
 
@@ -172,9 +178,19 @@ every repository (your scratch or temp folder), one file per repository:
 }
 ```
 
-`path` is relative to that repository. `symbol` (a name the file declares:
-`default` for an `export default`, named or not, and `initChat` for
-`window.initChat = function () {…}`),
+`path` is relative to that repository. `symbol` is a name the file declares,
+such as `initChat` for `window.initChat = function () {…}`. A default export
+is cited in its own file by the name that file gives it (`chargeCard` for
+`export default function chargeCard`), or by `default` when it has none.
+Never cite it by the name another file imports it under
+(`import Charge from './charge'` does not make `Charge` a symbol of
+`charge.ts`): the check looks for a declaration in the cited file and
+refuses that name.
+In a Terraform (`.tf`, `.hcl`) or other non-code file, the symbol is checked
+only as words the file contains, so a mention passes as well as a
+declaration. Cite a block by its address, `aws_s3_bucket.logs` for
+`resource "aws_s3_bucket" "logs"`, `module.network` or `var.region`, and
+add the block's `lines` so the reference points at the block itself.
 `lines` (`[start, end]`, 1-based) and `relation` (default `defines`; use
 `references` or `calls` for a file that only uses the name) are optional.
 A node holds at most 100 references: for a node whose code spans more files

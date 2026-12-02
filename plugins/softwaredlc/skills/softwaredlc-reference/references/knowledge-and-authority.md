@@ -1,7 +1,7 @@
 <!-- Generated from the SoftwareDLC public reference corpus. Do not edit. -->
 # Knowledge before authority
 
-Reference ID: `knowledge-and-authority` · Version: 2026-10-09 · Topics: authority, workflow
+Reference ID: `knowledge-and-authority` · Version: 2026-12-01 · Topics: authority, workflow
 
 How SoftwareDLC separates public understanding from authenticated organization, project, branch, proposal, and lifecycle capabilities.
 

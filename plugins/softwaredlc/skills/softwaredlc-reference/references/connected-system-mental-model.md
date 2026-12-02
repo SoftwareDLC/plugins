@@ -1,7 +1,7 @@
 <!-- Generated from the SoftwareDLC public reference corpus. Do not edit. -->
 # The connected-system mental model
 
-Reference ID: `connected-system-mental-model` · Version: 2026-10-09 · Topics: mental_model, value
+Reference ID: `connected-system-mental-model` · Version: 2026-12-01 · Topics: mental_model, value
 
 How to reason in SoftwareDLC: model durable claims, connect evidence, separate semantic identity from presentation, and use projections for focused work.
 

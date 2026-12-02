@@ -1,7 +1,7 @@
 <!-- Generated from the SoftwareDLC public reference corpus. Do not edit. -->
 # Public graph schema vocabulary
 
-Reference ID: `public-graph-schema` · Version: 2026-10-09 · Topics: graph_schema, mental_model
+Reference ID: `public-graph-schema` · Version: 2026-12-01 · Topics: graph_schema, mental_model
 
 The public top-level graph entity kinds, node types, and semantic relationship types used by SoftwareDLC.
 
@@ -102,7 +102,7 @@ A distinct user, role, or external system that interacts with the product; for a
 
 Allowed parent types: none; it sits at the top level
 Required fields under data: none
-Optional fields under data: actor.actor_kind; actor.role; actor.external; actor.responsibilities; actor.pain_points
+Optional fields under data: actor.actor_kind (string); actor.role (string); actor.external (boolean); actor.responsibilities (list of string); actor.pain_points (list of string)
 Optional values: actor.actor_kind (one of: person, team, organization, external_system, service)
 
 ## Node type: product
@@ -113,7 +113,7 @@ A durable product boundary that organizes user-recognizable features. Its kind i
 
 Allowed parent types: none; it sits at the top level
 Required fields under data: none
-Optional fields under data: product.kind
+Optional fields under data: product.kind (string)
 Optional values: product.kind (one of: shipped, internal)
 
 ## Node type: feature
@@ -133,7 +133,7 @@ A product or module boundary that owns goals and their structural implementation
 
 Allowed parent types: none; it sits at the top level
 Required fields under data: none
-Optional fields under data: system.purpose; system.boundary; system.owner; system.external; system.responsibilities
+Optional fields under data: system.purpose (string); system.boundary (string); system.owner (string); system.external (boolean); system.responsibilities (list of string)
 
 ## Node type: goal
 
@@ -143,7 +143,7 @@ A desired outcome that one or more actors care about within a system.
 
 Allowed parent types: system (or none, at the top level)
 Required fields under data: none
-Optional fields under data: goal.outcome; goal.success_metrics; goal.priority
+Optional fields under data: goal.outcome (string); goal.success_metrics (list of string); goal.priority (string)
 Optional values: goal.priority (one of: low, medium, high, critical)
 
 ## Node type: story
@@ -154,7 +154,7 @@ A user story that decomposes product intent into a concrete flow of steps.
 
 Allowed parent types: feature (or none, at the top level)
 Required fields under data: none
-Optional fields under data: story.narrative; story.actor_ref; story.goal_ref; story.priority; story.journey_entry
+Optional fields under data: story.narrative (string); story.actor_ref (string); story.goal_ref (string); story.priority (string); story.journey_entry (object)
 Optional values: story.priority (one of: low, medium, high, critical)
 
 ## Node type: start
@@ -165,7 +165,7 @@ The single entry point of a story flow.
 
 Allowed parent types: story (or none, at the top level)
 Required fields under data: none
-Optional fields under data: start.trigger; start.preconditions
+Optional fields under data: start.trigger (string); start.preconditions (list of string)
 
 ## Node type: process
 
@@ -175,7 +175,7 @@ An operational step or activity within a story flow. It may say who performs it:
 
 Allowed parent types: story (or none, at the top level)
 Required fields under data: none
-Optional fields under data: process.action; process.owner; process.expected_result; process.performed_by
+Optional fields under data: process.action (string); process.owner (string); process.expected_result (string); process.performed_by (object)
 
 ## Node type: decision
 
@@ -185,7 +185,7 @@ A conditional branch point whose paths must rejoin or terminate. It may say who 
 
 Allowed parent types: story (or none, at the top level)
 Required fields under data: none
-Optional fields under data: decision.question; decision.conditions; decision.default_branch; decision.decided_by
+Optional fields under data: decision.question (string); decision.conditions (list of string); decision.default_branch (string); decision.decided_by (object)
 
 ## Node type: end
 
@@ -195,7 +195,7 @@ A terminal outcome for a story path.
 
 Allowed parent types: story (or none, at the top level)
 Required fields under data: none
-Optional fields under data: end.outcome; end.postconditions; end.success
+Optional fields under data: end.outcome (string); end.postconditions (list of string); end.success (boolean)
 
 ## Node type: context
 
@@ -205,7 +205,7 @@ A top-level architecture boundary that organizes major structural subsystems.
 
 Allowed parent types: none; it sits at the top level
 Required fields under data: none
-Optional fields under data: context.purpose; context.boundary; context.environment; context.responsibilities
+Optional fields under data: context.purpose (string); context.boundary (string); context.environment (string); context.responsibilities (list of string)
 Optional values: context.environment (one of: product, platform, external, development, test, production)
 
 ## Node type: container
@@ -216,7 +216,7 @@ A deployable C4 unit such as an application, service, UI, or datastore.
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: none
-Optional fields under data: container.technology; container.runtime; container.deployment_unit; container.responsibilities
+Optional fields under data: container.technology (string); container.runtime (string); container.deployment_unit (string); container.responsibilities (list of string)
 
 ## Node type: workload
 
@@ -246,7 +246,7 @@ A logical storage boundary for files, media, backups, or blob objects.
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: none
-Optional fields under data: object_store.provider
+Optional fields under data: object_store.provider (string)
 Optional values: object_store.provider (one of: aws_s3, gcs, azure_blob, supabase_storage, other)
 
 ## Node type: message_broker
@@ -257,7 +257,7 @@ A logical asynchronous messaging boundary that owns topics and queues.
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: none
-Optional fields under data: message_broker.provider
+Optional fields under data: message_broker.provider (string)
 Optional values: message_broker.provider (one of: kafka, rabbitmq, sns_sqs, pubsub, nats, other)
 
 ## Node type: cache
@@ -268,7 +268,7 @@ A logical cache boundary for transient, derived, or edge-cached data.
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: none
-Optional fields under data: cache.provider; cache.ttl_seconds
+Optional fields under data: cache.provider (string); cache.ttl_seconds (number)
 Optional values: cache.provider (one of: redis, memcached, cloudflare_cache, browser, other)
 
 ## Node type: website
@@ -279,7 +279,7 @@ A public or internal web user-interface surface.
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: none
-Optional fields under data: website.domain; website.path; website.framework; website.route_prefix; website.theme
+Optional fields under data: website.domain (string); website.path (string); website.framework (string); website.route_prefix (string); website.theme (object)
 
 ## Node type: app
 
@@ -290,7 +290,7 @@ An installed mobile or desktop client that is not served as a website, with its 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: app.platform (one of: ios, android, cross_platform_mobile, desktop)
 Every app node needs its data.app block.
-Optional fields under data: app.framework; app.distribution; app.theme
+Optional fields under data: app.framework (string); app.distribution (string); app.theme (object)
 Optional values: app.distribution (one of: app_store, play_store, installer, package_manager, internal, other)
 Minimal valid data: {"label":"Orders mobile app","app":{"platform":"ios"}}
 
@@ -302,7 +302,7 @@ A reusable code package other code depends on and that is not deployed on its ow
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: none
-Optional fields under data: library.package_name; library.ecosystem; library.version; library.license
+Optional fields under data: library.package_name (string); library.ecosystem (string); library.version (string); library.license (string)
 
 ## Node type: api_gateway
 
@@ -312,7 +312,7 @@ An API ingress boundary in front of downstream services or containers.
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: none
-Optional fields under data: api_gateway.name; api_gateway.openapi; api_gateway.openapi_hash; api_gateway.endpoints
+Optional fields under data: api_gateway.name (string); api_gateway.openapi (object); api_gateway.openapi_hash (string); api_gateway.endpoints (list of string)
 
 ## Node type: table
 
@@ -323,7 +323,7 @@ A relational table inside a logical database boundary.
 Allowed parent types: database (or none, at the top level)
 Required fields under data: table.definition
 The data.table block is optional; a node that carries it gives every field above.
-Optional fields under data: table.rls_enabled; table.rls_policies
+Optional fields under data: table.rls_enabled (boolean); table.rls_policies (list of object)
 Minimal valid data: {"label":"orders","table":{"definition":{"type":"create","keyword":"table","table":[{"db":"","table":"orders"}],"create_definitions":[{"id":"orders_id","column":{"type":"column_ref","table":null,"column":"id"},"definition":{"dataType":"uuid"},"resource":"column"}]}}}
 
 ## Node type: collection
@@ -334,7 +334,7 @@ A NoSQL document or key-value collection inside a database boundary.
 
 Allowed parent types: database (or none, at the top level)
 Required fields under data: none
-Optional fields under data: collection.name; collection.document_schema_ref
+Optional fields under data: collection.name (string); collection.document_schema_ref (string)
 
 ## Node type: bucket
 
@@ -344,7 +344,7 @@ An addressable object-store container that holds files or blob objects.
 
 Allowed parent types: object_store (or none, at the top level)
 Required fields under data: none
-Optional fields under data: bucket.name; bucket.versioned
+Optional fields under data: bucket.name (string); bucket.versioned (boolean)
 
 ## Node type: topic
 
@@ -354,7 +354,7 @@ A publish/subscribe topic, stream, or event channel.
 
 Allowed parent types: message_broker (or none, at the top level)
 Required fields under data: none
-Optional fields under data: topic.name; topic.ordering
+Optional fields under data: topic.name (string); topic.ordering (boolean)
 
 ## Node type: queue
 
@@ -364,7 +364,7 @@ A point-to-point queue or dead-letter queue for asynchronous work.
 
 Allowed parent types: message_broker (or none, at the top level)
 Required fields under data: none
-Optional fields under data: queue.name; queue.fifo; queue.dead_letter
+Optional fields under data: queue.name (string); queue.fifo (boolean); queue.dead_letter (boolean)
 
 ## Node type: component
 
@@ -374,7 +374,7 @@ An internal code or module boundary inside a container, website, app, page, libr
 
 Allowed parent types: container, page, library, website, app, component (or none, at the top level)
 Required fields under data: none
-Optional fields under data: component.technology; component.module_path; component.responsibilities
+Optional fields under data: component.technology (string); component.module_path (string); component.responsibilities (list of string)
 
 ## Node type: page
 
@@ -384,7 +384,7 @@ An individual screen or view within a website or an app.
 
 Allowed parent types: website, app (or none, at the top level)
 Required fields under data: none
-Optional fields under data: page.route_path; page.route_pattern; page.title; page.auth_required; page.states; page.anchors
+Optional fields under data: page.route_path (string); page.route_pattern (string); page.title (string); page.auth_required (boolean); page.states (list of string); page.anchors (list of object)
 
 ## Node type: ui_component_definition
 
@@ -395,7 +395,7 @@ A reusable visual component, layout, or page-template definition without executa
 Allowed parent types: container, website, app, library (or none, at the top level)
 Required fields under data: ui_component_definition.name; ui_component_definition.role (one of: component, layout, page_template); ui_component_definition.dialect_id (one of: react-mui-web, html-web, terminal-text, swiftui, jetpack-compose, flutter, react-native); ui_component_definition.props_schema; ui_component_definition.slot_definitions; ui_component_definition.variant_sets; ui_component_definition.root_instance_tree
 Every ui_component_definition node needs its data.ui_component_definition block.
-Optional fields under data: ui_component_definition.local_state_definitions; ui_component_definition.source_asset; ui_component_definition.fork_of; ui_component_definition.component_upgrade_policy; ui_component_definition.authored_tree_changes; ui_component_definition.prop_definitions; ui_component_definition.recipe_definitions; ui_component_definition.exposed_prop_definitions; ui_component_definition.interaction_bindings; ui_component_definition.data_bindings; ui_component_definition.dependency_approvals; ui_component_definition.summary; ui_component_definition.documentation
+Optional fields under data: ui_component_definition.local_state_definitions (list of object); ui_component_definition.source_asset (object); ui_component_definition.fork_of (object); ui_component_definition.component_upgrade_policy (string); ui_component_definition.authored_tree_changes (list of object); ui_component_definition.prop_definitions (list of object); ui_component_definition.recipe_definitions (list of object); ui_component_definition.exposed_prop_definitions (list of object); ui_component_definition.interaction_bindings (list of object); ui_component_definition.data_bindings (list of object); ui_component_definition.dependency_approvals (object); ui_component_definition.summary (string); ui_component_definition.documentation (string)
 Optional values: ui_component_definition.component_upgrade_policy (one of: manual, auto)
 Minimal valid data: {"label":"Order card","ui_component_definition":{"name":"Order card","role":"component","dialect_id":"react-mui-web","props_schema":[],"slot_definitions":[],"variant_sets":[],"root_instance_tree":{"id":"root","source_primitive_id":"core.stack","props":{},"variant_selection":{},"children":[{"id":"text_1","source_primitive_id":"core.text","props":{"content":"Order 1042"},"variant_selection":{},"children":[],"slot_assignments":[]},{"id":"text_2","source_primitive_id":"core.text","props":{"content":"Shipped"},"variant_selection":{},"children":[],"slot_assignments":[]},{"id":"text_3","source_primitive_id":"core.text","props":{"content":"$42.00"},"variant_selection":{},"children":[],"slot_assignments":[]}],"slot_assignments":[]}}}
 
@@ -408,7 +408,7 @@ A designed screen, state, or flow-step artifact shown to users.
 Allowed parent types: page, website, app (or none, at the top level)
 Required fields under data: ui_frame.name; ui_frame.role (one of: screen, page_state, component_state, flow_step); ui_frame.dialect_id (one of: react-mui-web, html-web, terminal-text, swiftui, jetpack-compose, flutter, react-native); ui_frame.root_instance_tree
 Every ui_frame node needs its data.ui_frame block.
-Optional fields under data: ui_frame.local_state_definitions; ui_frame.default_render_size; ui_frame.source_asset; ui_frame.fork_of; ui_frame.component_upgrade_policy; ui_frame.authored_tree_changes; ui_frame.variant_selection; ui_frame.interaction_bindings; ui_frame.data_bindings; ui_frame.dependency_approvals; ui_frame.summary; ui_frame.documentation
+Optional fields under data: ui_frame.local_state_definitions (list of object); ui_frame.default_render_size (object); ui_frame.source_asset (object); ui_frame.fork_of (object); ui_frame.component_upgrade_policy (string); ui_frame.authored_tree_changes (list of object); ui_frame.variant_selection (object); ui_frame.interaction_bindings (list of object); ui_frame.data_bindings (list of object); ui_frame.dependency_approvals (object); ui_frame.summary (string); ui_frame.documentation (string)
 Optional values: ui_frame.component_upgrade_policy (one of: manual, auto)
 Minimal valid data: {"label":"Orders list","ui_frame":{"name":"Orders list","role":"screen","dialect_id":"react-mui-web","root_instance_tree":{"id":"root","source_primitive_id":"core.stack","props":{},"variant_selection":{},"children":[{"id":"text_1","source_primitive_id":"core.text","props":{"content":"Orders"},"variant_selection":{},"children":[],"slot_assignments":[]},{"id":"text_2","source_primitive_id":"core.text","props":{"content":"Order 1042: shipped"},"variant_selection":{},"children":[],"slot_assignments":[]},{"id":"text_3","source_primitive_id":"core.text","props":{"content":"Order 1043: packing"},"variant_selection":{},"children":[],"slot_assignments":[]},{"id":"text_4","source_primitive_id":"core.text","props":{"content":"Order 1044: paid"},"variant_selection":{},"children":[],"slot_assignments":[]},{"id":"text_5","source_primitive_id":"core.text","props":{"content":"Showing 3 of 3 orders"},"variant_selection":{},"children":[],"slot_assignments":[]}],"slot_assignments":[]}}}
 
@@ -421,7 +421,7 @@ A callable unit of behavior with typed input, output, and error signatures. func
 Allowed parent types: container, workload, website, app, library, database, api_gateway, page, component, ui_component_definition, ui_frame, http_operation, async_operation, rpc_operation, job (or none, at the top level)
 Required fields under data: function.name; function.signatures
 The data.function block is optional; a node that carries it gives every field above.
-Optional fields under data: function.summary; function.async; function.start_code_node_id
+Optional fields under data: function.summary (string); function.async (boolean); function.start_code_node_id (string)
 Minimal valid data: {"label":"createOrder","function":{"name":"createOrder","signatures":[{"id":"default","input_schema":{"type":"object","properties":{"customer_id":{"type":"string"}},"required":["customer_id"]},"output_schema":{"type":"object"}}]}}
 
 ## Node type: http_operation
@@ -433,7 +433,7 @@ An HTTP operation contract identified by method, path, and operation semantics; 
 Allowed parent types: api_gateway, website, app, container, workload, page, ui_component_definition, ui_frame, component (or none, at the top level)
 Required fields under data: http_operation.name
 The data.http_operation block is optional; a node that carries it gives every field above.
-Optional fields under data: http_operation.operation_id; http_operation.openapi_operation; http_operation.openapi_doc_ref; http_operation.method; http_operation.path; http_operation.summary; http_operation.description; http_operation.examples
+Optional fields under data: http_operation.operation_id (string); http_operation.openapi_operation (object); http_operation.openapi_doc_ref (string); http_operation.method (string); http_operation.path (string); http_operation.summary (string); http_operation.description (string); http_operation.examples (list of object)
 Optional values: http_operation.method (one of: get, post, put, patch, delete, options, head, any)
 Minimal valid data: {"label":"POST /orders","http_operation":{"name":"Create order","method":"post"}}
 
@@ -446,7 +446,7 @@ An asynchronous operation contract identified by action and messaging semantics.
 Allowed parent types: workload, container, api_gateway, website, app, page, ui_component_definition, ui_frame, component (or none, at the top level)
 Required fields under data: async_operation.name
 The data.async_operation block is optional; a node that carries it gives every field above.
-Optional fields under data: async_operation.operation_id; async_operation.asyncapi_operation; async_operation.asyncapi_doc_ref; async_operation.action; async_operation.summary; async_operation.description; async_operation.examples
+Optional fields under data: async_operation.operation_id (string); async_operation.asyncapi_operation (object); async_operation.asyncapi_doc_ref (string); async_operation.action (string); async_operation.summary (string); async_operation.description (string); async_operation.examples (list of object)
 Optional values: async_operation.action (one of: send, receive)
 Minimal valid data: {"label":"Consume order update","async_operation":{"name":"Consume order update","action":"receive"}}
 
@@ -459,7 +459,7 @@ A non-REST operation contract (gRPC method, GraphQL root field, tRPC procedure, 
 Allowed parent types: api_gateway, website, app, container, workload, page, ui_component_definition, ui_frame, component (or none, at the top level)
 Required fields under data: rpc_operation.name; rpc_operation.protocol (one of: grpc, graphql, trpc, jsonrpc, soap, thrift)
 The data.rpc_operation block is optional; a node that carries it gives every field above.
-Optional fields under data: rpc_operation.service; rpc_operation.kind; rpc_operation.contract_ref; rpc_operation.summary; rpc_operation.description; rpc_operation.examples
+Optional fields under data: rpc_operation.service (string); rpc_operation.kind (string); rpc_operation.contract_ref (string); rpc_operation.summary (string); rpc_operation.description (string); rpc_operation.examples (list of object)
 Optional values: rpc_operation.kind (one of: unary, server_stream, client_stream, bidi_stream, query, mutation, subscription, request)
 Minimal valid data: {"label":"GetOrder","rpc_operation":{"name":"GetOrder","protocol":"grpc"}}
 
@@ -472,7 +472,7 @@ Background work started by a schedule, an operator, or a workflow, with its trig
 Allowed parent types: container, workload, job (a parent is required)
 Required fields under data: job.trigger.kind: schedule (with cron), manual, workflow, step
 Every job node needs its data.job block.
-Optional fields under data: job.engine; job.retry; job.timeout_seconds; job.concurrency; job.idempotent; job.summary; job.description
+Optional fields under data: job.engine (string); job.retry (object); job.timeout_seconds (number); job.concurrency (string); job.idempotent (boolean); job.summary (string); job.description (string)
 Optional values: job.engine (one of: cron, celery, sidekiq, hangfire, quartz, spring, kubernetes_cronjob, vercel_cron, pg_cron, temporal, airflow, step_functions, dagster, github_actions, other); job.concurrency (one of: allow, forbid, replace)
 Minimal valid data: {"label":"Nightly order export","job":{"trigger":{"kind":"schedule","cron":"0 3 * * *","timezone":"UTC"}}}
 
@@ -485,7 +485,7 @@ A reusable structured data contract referenced by functions, operations, or othe
 Allowed parent types: schema, database, container, api_gateway, http_operation, rpc_operation, function, library (or none, at the top level)
 Required fields under data: schema.name; schema.schema
 The data.schema block is optional; a node that carries it gives every field above.
-Optional fields under data: schema.summary; schema.description
+Optional fields under data: schema.summary (string); schema.description (string)
 Minimal valid data: {"label":"Order","schema":{"name":"Order","schema":{"type":"object","properties":{"id":{"type":"string"}},"required":["id"]}}}
 
 ## Node type: code
@@ -496,7 +496,7 @@ A concrete source artifact such as a file, module, or snippet linked to a modele
 
 Allowed parent types: function, container, database, table, schema, component, page, http_operation, async_operation, rpc_operation, job, ui_component_definition, ui_frame, library (or none, at the top level)
 Required fields under data: none
-Optional fields under data: code.path; code.symbol; code.language; code.artifact_kind; code.start_line; code.end_line
+Optional fields under data: code.path (string); code.symbol (string); code.language (string); code.artifact_kind (string); code.start_line (number); code.end_line (number)
 Optional values: code.artifact_kind (one of: file, module, function, class, test, config, migration, script, snippet)
 
 ## Node type: team
@@ -519,7 +519,7 @@ A kind of work a member of the organization does, such as Engineering Manager or
 Allowed parent types: job_function (or none, at the top level)
 Required fields under data: label; job_function.key
 Every job_function node needs its label and its data.job_function block.
-Optional fields under data: job_function.requires_person; job_function.escalable
+Optional fields under data: job_function.requires_person (boolean); job_function.escalable (boolean)
 Minimal valid data: {"label":"Engineer","job_function":{"key":"engineer"}}
 
 ## Node type: post
@@ -575,7 +575,7 @@ A place the work runs, such as local, staging, or production, with its kind and 
 Allowed parent types: none; it sits at the top level
 Required fields under data: label; environment.key; environment.kind (one of: local, development, preview, test, staging, production, other)
 Every environment node needs its label and its data.environment block.
-Optional fields under data: environment.ref; environment.order
+Optional fields under data: environment.ref (string); environment.order (number)
 Minimal valid data: {"label":"Staging","environment":{"key":"staging","kind":"staging"}}
 
 ## All relationship types
