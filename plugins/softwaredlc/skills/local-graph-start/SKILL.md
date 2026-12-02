@@ -38,8 +38,11 @@ Before reading code in depth, list what you found and confirm with the user:
 - the repositories (one, or each Git repository in the folder) and the paths
   to leave out (vendored code, generated code, fixtures);
 - the graph's home: the one repository whose `sdlc/` folder holds the graph.
-  Suggest the repository that is closest to the system's entry point. The
-  home only stores the graph and changes nothing it models;
+  Suggest the repository that is closest to the system's entry point, or
+  the one with an `sdlc-definitions/` folder if any has one: the graph
+  reads declared types only from its home, so tell the user when another
+  repository's declared types will not be used. The home only stores the
+  graph and changes nothing it models;
 - the depth: systems and containers only, or down to operations, tables,
   pages and key functions (the default).
 
@@ -50,7 +53,10 @@ uncited.
 
 Say that nothing will be committed to their repositories, and that the only
 files you add are the Git-ignored `sdlc/` and `.sdlc/` folders in the home
-repository, with the graph's history in its `.git/sdlc/` directory.
+repository, with the graph's history in its `.git/sdlc/` directory. The one
+exception is a type definition you may draft for them (step 4): a file in
+the home repository's `sdlc-definitions/` folder that `git status` lists,
+for them to review and keep or delete.
 
 ## 3. Start the local graph
 
@@ -145,6 +151,56 @@ first graph mostly needs:
 - a `container` `depends_on` another container, a `library` it uses, or a
   store (`database`, `cache`, `message_broker`); a `system`
   `integrates_with` an outside `system`.
+
+Before modeling, run `sdlc workspace definitions` in the home repository:
+it lists the node and relation types the project has declared in its
+`sdlc-definitions/` folder, with each type's id, version and the types it
+connects, and `sdlc workspace --help` shows how an entity file pins one. A
+declared type is the project's own word for a concept or a relationship,
+so where one names exactly what the code shows (a declared `triggers`
+relation from a queue to the function it invokes, say), use it rather than
+a looser built-in path; use a built-in type for everything else. A
+built-in relationship cannot end at a declared node type, so an edge to or
+from one is a declared relation too. When neither fits, draft one
+definition file in the home repository's `sdlc-definitions/` and show it to
+the user to review before any entity uses it: it is a file of their
+repository, reviewed with their code. Copy the shape of a listed one
+(`sdlc workspace definitions <id>` prints it whole). With none listed, add
+`sdlc-definitions/namespace.json` holding `{"namespace": "<dotted lowercase
+name>"}` and a file such as:
+
+```json
+{"schema_version": 1, "kind": "relationship", "id": "<namespace>/triggers",
+ "version": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+ "label": "triggers",
+ "summary": "A queue invokes a function with the messages it receives.",
+ "dialect": "https://json-schema.org/draft/2020-12/schema",
+ "values_schema": {"type": "object", "properties": {}},
+ "topology": {"sources": [{"builtin": "queue"}], "targets": [{"builtin": "function"}]}}
+```
+
+A node definition has `"kind": "node"` and `"topology": {"parents":
+[{"builtin": "<type>"}], "allow_root": false}` instead. Run `sdlc workspace
+validate`: it gives the version hash to set in place of the zeros; set it and validate again,
+since misuse warnings appear only once the file is accepted. Until the user
+approves the draft, leave the nodes and relationships that need it out of
+the graph and list them in your report (step 7). Never drop a relationship
+because no type fits, and never write it into a description instead. If
+`sdlc workspace definitions` is an unknown command (a CLI before 0.208.0),
+the project's declared types cannot be read: model with built-in types, and
+tell the user which relationships a newer CLI would let you model as
+declared. The misuse warnings and find's note on a declared type nothing
+uses yet need 0.209.0 or newer.
+`sdlc workspace validate` warns about a definition named like a built-in
+type or another definition (`domain_definition_near_duplicate`) and about a
+relation allowed between most types at both ends
+(`domain_definition_unbounded`): use the existing type when it is the same
+concept, or else rename the definition, and list only the types a relation
+joins. Fix only a definition you drafted: one already in the repository is
+the user's, so report its issues and warnings and never edit the file. A
+warned definition is still accepted: use it where it is the right concept.
+A refused one (an issue) cannot be used: model with a built-in type or
+leave the entities that need it out, and list them.
 
 Placing a node under another already says the parent holds it, so draw no
 edge between a node and its own ancestor or descendant: a container does not
@@ -287,6 +343,9 @@ reading its files:
   criteria, the files they cite, and up to 50 relations each way, leaving
   out layout and cutting a long field to `--budget` characters (2000 by
   default) with its size; `--full` gives each as stored.
+- `sdlc workspace definitions [<id>...]` lists the project's declared node
+  and relation types; `find --type <definition id>` lists the entities of
+  one, and names a declared type no entity uses yet as declared.
 
 ## 7. Report
 
@@ -300,7 +359,9 @@ Tell the user:
   top-level folders), and anything you left out on purpose;
 - where it lives (the home repository's `sdlc/` and `.sdlc/` folders and its
   `.git/sdlc/` directory) and that `git status` in every repository is
-  unchanged; run it to confirm;
+  unchanged, apart from any definition you drafted; run it to confirm;
+- each drafted definition file, with the nodes and relationships waiting on
+  its review: once the user approves it, model them in a follow-up commit;
 - how to remove it: delete the home repository's `sdlc/` and `.sdlc/` folders
   and its `.git/sdlc/` directory, and take the two lines out of
   `.git/info/exclude`. Removal is the user's to run; give them the commands.
