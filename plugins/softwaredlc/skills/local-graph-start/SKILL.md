@@ -202,6 +202,36 @@ warned definition is still accepted: use it where it is the right concept.
 A refused one (an issue) cannot be used: model with a built-in type or
 leave the entities that need it out, and list them.
 
+When a built-in node type lacks a fact the code shows (which transport an
+`async_operation` uses, say), prefer a built-in field when one fits;
+otherwise declare a fields definition rather than writing the fact into the
+label or description. `sdlc workspace definitions` lists existing ones with
+`k: "fields"` and their node types under `nt`. A draft goes in
+`sdlc-definitions/fields/<slug>.json` (at the top of `sdlc-definitions/` it
+is refused with `domain_definition_misplaced`, and any other folder is not
+read) and is reviewed by the user like any other: until they approve it,
+keep the node and leave out its `content_fields` entry, and list the values
+in your report. It has `"kind": "fields"`, the same common fields, and
+`"node_types": ["async_operation"]` (only the types that need it) in place of
+`topology`; `"required": true` makes validate warn about each node of those
+types without the fields (`domain_fields_absent`). A node carries the fields
+in its data, beside its built-in fields:
+
+```json
+"content_fields": {"<namespace>/messaging": {"definition_hash": "<its version>", "values": {"transport": "sqs"}}}
+```
+
+Run `sdlc workspace validate` before commit. It refuses a node type the
+definition does not list (`domain_fields_not_allowed`) and values its schema
+rejects (`domain_values_invalid`), and warns about a field named like a
+built-in one (`domain_field_shadows_builtin`): use the built-in field
+instead. Declared fields need sdlc 0.211.0 or newer to read the graph, and
+hosted graphs cannot hold them yet, so a graph with them stays local. If
+`sdlc workspace definitions` lists no `k: "fields"` row for a fields file you
+wrote (a CLI before 0.211.0), leave the facts out of the graph and list them
+in your report. A definition file copied unchanged from another project is
+the same version only where `namespace.json` names the same namespace.
+
 Placing a node under another already says the parent holds it, so draw no
 edge between a node and its own ancestor or descendant: a container does not
 `implements` the components under it. The commit lists such an edge under
@@ -344,8 +374,9 @@ reading its files:
   out layout and cutting a long field to `--budget` characters (2000 by
   default) with its size; `--full` gives each as stored.
 - `sdlc workspace definitions [<id>...]` lists the project's declared node
-  and relation types; `find --type <definition id>` lists the entities of
-  one, and names a declared type no entity uses yet as declared.
+  and relation types and fields definitions; `find --type <definition id>`
+  lists the entities of one, or the nodes carrying a fields definition, and
+  names a declared type no entity uses yet as declared.
 
 ## 7. Report
 
