@@ -31,6 +31,30 @@ own terminal (`npm install -g @software-dlc/cli@latest`), and you check
 `sdlc --version` again once they say it is done. The install is theirs to run
 or decline. Never install the package into the user's repositories.
 
+With version 0.216.0 or newer, run `sdlc start --path <folder>` in the folder
+the user named. It is read-only and prints one JSON answer whose `checks`
+give a head start on step 2: the `location` (one repository, or a folder and
+the `repositories` beneath it, with `definitions_in`, the one holding
+`sdlc-definitions/`), and whether a local `graph` is already there or a
+leftover `sdlc/` folder is in the way. For one repository they also say
+whether Git ignores the graph's folders (`ignored`) and the `owner/name`
+identities its remotes give (`cite`); for a folder both are null, so check
+each repository's origin as step 2 says. Read the answer's top-level `notes`
+too. When a note says the recommendation is for one checkout beneath the
+folder (the one holding the graph, or the only repository), the other
+repositories in the folder the user named are still candidates for the
+scope: list them in step 2 as well.
+If its `recommended` answer has `repair: true`, Git cannot open a checkout
+there: relay its repair steps to the user, run `sdlc start` again once they
+say it is done, and go no further until the answer has no `repair`. If it
+recommends `make_repository`, there is no repository with a commit to map
+yet: relay those steps to the user and run `sdlc start` again. Otherwise use
+these findings to propose the scope and home below. The user asked to map their
+code, so map it: never switch to the answer's other setups (such as a quick
+try) in place of this flow, and skip its plugin-install steps, since the
+plugin is already loaded. With an older `sdlc`, check by hand as step 2
+says.
+
 ## 2. Agree the scope
 
 Before reading code in depth, list what you found and confirm with the user:

@@ -1,13 +1,15 @@
 ---
 name: softwaredlc-setup
-description: Help the user set up the SoftwareDLC command line, sdlc, which the plugin's local skills and its local sdlc-worktree server need. Use when sdlc is missing or too old, when the sdlc-worktree server offers no tools in a Git repository and its instructions ask the user to install sdlc, approve a repository, or rebuild or revoke an approved install, or when the user asks how to install, update, or approve SoftwareDLC on their machine. Not for hosted sign-in (the softwaredlc-hosted connector) or public questions about SoftwareDLC (softwaredlc-reference).
+description: Help the user set SoftwareDLC up on their machine, starting with the SoftwareDLC command line, sdlc, which the plugin's local skills and its local sdlc-worktree server need, then running sdlc start to recommend a setup for the folder they are in. Use when the user asks to set up, get started with, or try SoftwareDLC here, when sdlc is missing or too old, when the sdlc-worktree server offers no tools in a Git repository and its instructions ask the user to install sdlc, approve a repository, or rebuild or revoke an approved install, or when the user asks how to install, update, or approve SoftwareDLC on their machine. Not for hosted sign-in alone (the softwaredlc-hosted connector) or public questions about SoftwareDLC (softwaredlc-reference).
 ---
 
-# Set up the SoftwareDLC command line
+# Set SoftwareDLC up
 
 The local skills (`local-graph-start`, `sdlc-worktree`) and the plugin's local
 `sdlc-worktree` server need one thing on the user's machine: the `sdlc`
 command line of the `@software-dlc/cli` package, on Node.js 22 or newer.
+Once it is there, `sdlc start` looks at the folder the user wants
+SoftwareDLC in and recommends a setup (step 5).
 
 You may run the read-only checks below yourself. Every step that installs,
 approves, or revokes is the user's: tell them the exact command, let them run
@@ -27,7 +29,9 @@ Run these and read the results:
 ## 2. Install or update it
 
 If `sdlc` is missing, or older than the skill the user wants to use says it
-needs, give the user this command to run in their own terminal:
+needs, give the user this command to run in their own terminal. To set
+SoftwareDLC up in a folder (step 5), the floor is 0.216.0, the first version
+with `sdlc start`:
 
 ```bash
 npm install -g @software-dlc/cli@latest
@@ -66,3 +70,53 @@ the approval so the global install runs.
 The local server starts with the session. After an install, an update, an
 approval, or a revoke, tell the user to restart the session; the new session
 picks up the change.
+
+## 5. Recommend a setup with `sdlc start`
+
+When the user wants SoftwareDLC set up in a folder (getting started, trying
+it, mapping their code), run `sdlc start --path <folder>` once `sdlc
+--version` shows 0.216.0 or newer. It is read-only: it writes nothing, needs
+no account and no network, and prints one JSON answer. With an older `sdlc`,
+ask the user to update it first (step 2); if they decline, go on with
+`local-graph-start`, which then checks the folder by hand.
+
+Read `recommended` (its `setup`, `why`, and `steps`) and tell the user what
+it recommends and why, with the `others` they could pick instead (each with
+its `when`). Go on with the setup they choose: the recommended one, whose
+steps the answer lists, unless they pick another. Each step says who runs it:
+
+- `run_by: user`: give the user the step's `command` (run in its `cwd`) or
+  its words, and wait for them to say it is done. Installs, sign-in, and
+  anything that changes their repositories this way are theirs.
+- `run_by: assistant`: a step you may take, within the skill named below.
+- Skip the plugin-install steps (`/plugin marketplace add` and `/plugin
+  install`): you are running inside the plugin, so it is already installed.
+  Skip as well the step that has the user `say` a request to map the code:
+  once they agree to the setup, you continue in `local-graph-start` yourself.
+
+When `recommended` has `repair: true`, Git cannot open a checkout there.
+Relay its repair steps to the user, then run `sdlc start` again once they say
+it is done, and do nothing else until the new answer has no `repair`.
+
+Then continue by the chosen setup:
+
+- `map_repository`, `folder`, or `existing_graph`: continue in the
+  `local-graph-start` skill with the folder the user named, which reads this
+  answer's checks and agrees the scope with them. When a note says the
+  answer is for one checkout beneath that folder, the folder's other
+  repositories are still theirs to include.
+- `quick_try`: an empty graph that the user adds nodes to by hand, not a
+  map of their code. When it is the recommendation, follow its steps in
+  order: ask the user before the step that adds the Git excludes, then run
+  `sdlc workspace init`, write the nodes and edges they describe, and record
+  them as the steps say. When they picked it from `others`, take the same
+  steps from the "Quick try" section of the `@software-dlc/cli` README. If they want their code mapped instead, continue in
+  `local-graph-start`.
+- `make_repository`: the folder has no repository with a commit yet. Relay
+  its steps (confirm the folder, `git init`, a first commit) to the user,
+  then run `sdlc start` again.
+- `read_hosted`: the user signs in to the hosted connector with `/mcp`.
+
+Pass on `notes` (code that cannot be cited, declared types, ignore rules, a
+leftover `sdlc/` folder) and `customizations`, whose defaults stand unless
+the user picks otherwise.

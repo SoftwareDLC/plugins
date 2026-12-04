@@ -28,7 +28,9 @@ that links the two. This plugin brings that graph into Claude Code:
 - **Set up.** The `softwaredlc-setup` skill checks for Node.js and the `sdlc`
   command line, points you to Node.js if you need it, and gives you the
   commands to install or update the `sdlc` command line and to approve a
-  repository's own copy, for you to run in your own terminal.
+  repository's own copy, for you to run in your own terminal. Then it runs
+  `sdlc start`, which reads the folder you want SoftwareDLC in and changes
+  nothing, and walks you through the setup it recommends.
 
 ## Install
 
@@ -70,7 +72,8 @@ after approving.
   run commands in your terminal, which you see and approve as usual: `sdlc`
   commands; `git` commands, read-only ones such as `git status`, and in
   `local-graph-start` a `git switch` back to the branch the graph is on; in
-  `softwaredlc-setup`, the checks `node --version` and `command -v sdlc`; and,
+  `softwaredlc-setup`, the checks `node --version` and `command -v sdlc`, and,
+  there and in `local-graph-start`, the read-only `sdlc start`; and,
   in `local-graph-start`, scripts Claude writes to read your code into the
   graph.
 - **Sends to SoftwareDLC.** The `softwaredlc-hosted` connector is on by
