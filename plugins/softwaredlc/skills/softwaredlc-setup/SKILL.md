@@ -102,9 +102,11 @@ Then continue by the chosen setup:
 
 - `map_repository`, `folder`, or `existing_graph`: continue in the
   `local-graph-start` skill with the folder the user named, which reads this
-  answer's checks and agrees the scope with them. When a note says the
-  answer is for one checkout beneath that folder, the folder's other
-  repositories are still theirs to include.
+  answer's checks and agrees the scope with them. When the answer is for
+  one checkout beneath that folder, its `folder.repositories` lists every
+  repository in the folder, which are still theirs to include; an older
+  `sdlc` gives no `folder`, and `local-graph-start` then lists the folder
+  by hand.
 - `quick_try`: an empty graph that the user adds nodes to by hand, not a
   map of their code. When it is the recommendation, follow its steps in
   order: ask the user before the step that adds the Git excludes, then run

@@ -40,10 +40,12 @@ leftover `sdlc/` folder is in the way. For one repository they also say
 whether Git ignores the graph's folders (`ignored`) and the `owner/name`
 identities its remotes give (`cite`); for a folder both are null, so check
 each repository's origin as step 2 says. Read the answer's top-level `notes`
-too. When a note says the recommendation is for one checkout beneath the
-folder (the one holding the graph, or the only repository), the other
-repositories in the folder the user named are still candidates for the
-scope: list them in step 2 as well.
+too. When the answer is for one checkout beneath the folder (the one holding
+the graph, or the only repository), its top-level `folder` gives the folder
+the user named, and `folder.repositories` every repository in it: they are
+all candidates for the scope, so list them in step 2. An `sdlc` without the
+`folder` field says only in its first note that the answer is for one
+checkout; list the folder's repositories by hand then.
 If its `recommended` answer has `repair: true`, Git cannot open a checkout
 there: relay its repair steps to the user, run `sdlc start` again once they
 say it is done, and go no further until the answer has no `repair`. If it
