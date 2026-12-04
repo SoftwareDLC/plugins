@@ -162,6 +162,30 @@ it cannot tell a wrong parent of an allowed type:
    its `page` nodes, one per UI route;
 6. the relationships between them.
 
+A database the code connects to but no repository in scope defines still
+gets its node. The code shows it when it reads a name from SSM Parameter
+Store, Secrets Manager, an environment variable or a config file (an ARN,
+endpoint, host or connection string) and passes it to a database client or a
+database URL: an RDS Data API call, a `pg` or Prisma client, a
+`postgresql://` URL. Give it one node under the context, not one per name: a
+cluster's reader endpoint, writer endpoint, ARN and database name are one
+`database`. Type it from what shows the engine: its client (`pg`, Prisma's
+provider, a `postgresql://` URL), the names it reads (`…_postgres_arn`), or
+the SQL dialect. The RDS Data API serves Aurora MySQL and PostgreSQL alike,
+so use `other` when nothing else shows the engine. Name it from the names the
+code reads (`orders_db_cluster_arn` names an orders database), and say in its
+description that it is defined outside the repositories in scope and which
+names locate it. Draw `reads_from` or `writes_to` to it, as the queries do,
+from the containers or functions that query it; a `library` cannot reach a
+`database`, so use the functions under the library or the containers that use
+it. Leave it under the product's context and unmarked: an `external` context
+or flag says off the shelf, which the team's own store is not. A cache or
+object store found the same way takes its own type and the same edges; a
+broker takes `message_broker`, which containers `depends_on` and functions
+reach by `publishes` to its `topic` or `queue`; a service's URL is an outside
+`system` (step 4.1). A name the code
+reads but never hands to a client is configuration, not a store.
+
 Not every relationship is allowed between every pair; the reference's
 relationship sections and canonical examples say which, and the commit in
 step 6 refuses a pair the schema does not allow and names it. The ones a
@@ -303,6 +327,9 @@ declaration. Cite a block by its address, `aws_s3_bucket.logs` for
 add the block's `lines` so the reference points at the block itself.
 `lines` (`[start, end]`, 1-based) and `relation` (default `defines`; use
 `references` or `calls` for a file that only uses the name) are optional.
+A store known only from the names the code looks up (step 4) has no file
+that defines it: cite the lines that read those names, with
+`"relation": "references"`.
 A node holds at most 100 references: for a node whose code spans more files
 (a schema folder of migrations, say), cite the folder holding them once,
 `{ "path": "schema/postgres" }`, instead of each file.
@@ -412,6 +439,8 @@ Tell the user:
   names directly apart from the files covered only through a cited folder
   (never only their sum, which reads as near-complete when a few nodes cite
   top-level folders), and anything you left out on purpose;
+- each store you modeled only from the names the code looks up, with those
+  names, so the user can add the repository that defines it;
 - where it lives (the home repository's `sdlc/` and `.sdlc/` folders and its
   `.git/sdlc/` directory) and that `git status` in every repository is
   unchanged, apart from any definition you drafted; run it to confirm;
