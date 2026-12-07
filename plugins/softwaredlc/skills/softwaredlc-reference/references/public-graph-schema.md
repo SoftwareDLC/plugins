@@ -1,7 +1,7 @@
 <!-- Generated from the SoftwareDLC public reference corpus. Do not edit. -->
 # Public graph schema vocabulary
 
-Reference ID: `public-graph-schema` · Version: 2026-12-01 · Topics: graph_schema, mental_model
+Reference ID: `public-graph-schema` · Version: 2026-12-03 · Topics: graph_schema, mental_model
 
 The public top-level graph entity kinds, node types, and semantic relationship types used by SoftwareDLC.
 

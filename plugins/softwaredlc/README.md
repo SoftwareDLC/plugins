@@ -24,7 +24,8 @@ that links the two. This plugin brings that graph into Claude Code:
   reads Maintain support issues on projects where you are support staff, and
   logs new ones where you may also comment on the project.
 - **Ask about SoftwareDLC.** The `softwaredlc-reference` skill answers
-  questions about SoftwareDLC and its graph vocabulary, with no login.
+  questions about SoftwareDLC, how to use it, its architecture and its graph
+  vocabulary, with no login.
 - **Set up.** The `softwaredlc-setup` skill checks for Node.js and the `sdlc`
   command line, points you to Node.js if you need it, and gives you the
   commands to install or update the `sdlc` command line and to approve a

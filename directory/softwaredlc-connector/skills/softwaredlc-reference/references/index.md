@@ -1,7 +1,7 @@
 <!-- Generated from the SoftwareDLC public reference corpus. Do not edit. -->
 # SoftwareDLC public reference index
 
-Corpus version: 2026-12-01
+Corpus version: 2026-12-03
 
 | Reference | Topics | Summary |
 | --- | --- | --- |
@@ -10,3 +10,5 @@ Corpus version: 2026-12-01
 | [Lifecycle and change workflow](lifecycle-and-change-workflow.md) | workflow, authority | Flexible exploration, planning and implementation with coherent graph proposals, explicit artifact responsibilities, and unchanged authority boundaries. |
 | [Public graph schema vocabulary](public-graph-schema.md) | graph_schema, mental_model | The public top-level graph entity kinds, node types, and semantic relationship types used by SoftwareDLC. |
 | [Knowledge before authority](knowledge-and-authority.md) | authority, workflow | How SoftwareDLC separates public understanding from authenticated organization, project, branch, proposal, and lifecycle capabilities. |
+| [How to use SoftwareDLC](how-to-use.md) | workflow, overview | Three ways to start and reach a first reviewed change: in the hosted app, with a click-by-click first change from invitation to merge, on your own machine with the sdlc command line, and with your AI agent, plus what to do when a step is refused. |
+| [SoftwareDLC architecture (C4)](architecture.md) | overview, mental_model | SoftwareDLC drawn as C4 diagrams: its system context, its containers in the cloud and on your machine, and the key components of the hosted app, with how to model your own system the same way. |

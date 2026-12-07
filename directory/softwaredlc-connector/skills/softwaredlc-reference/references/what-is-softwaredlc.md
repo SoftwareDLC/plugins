@@ -1,7 +1,7 @@
 <!-- Generated from the SoftwareDLC public reference corpus. Do not edit. -->
 # What SoftwareDLC is
 
-Reference ID: `what-is-softwaredlc` · Version: 2026-12-01 · Topics: overview, value
+Reference ID: `what-is-softwaredlc` · Version: 2026-12-03 · Topics: overview, value
 
 An overview of SoftwareDLC as a connected Software Development Lifecycle (SDLC) system, the value it provides across product and engineering work, and its release status (Beta).
 

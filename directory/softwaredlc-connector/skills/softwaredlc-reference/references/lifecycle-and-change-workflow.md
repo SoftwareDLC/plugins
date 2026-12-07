@@ -1,7 +1,7 @@
 <!-- Generated from the SoftwareDLC public reference corpus. Do not edit. -->
 # Lifecycle and change workflow
 
-Reference ID: `lifecycle-and-change-workflow` · Version: 2026-12-01 · Topics: workflow, authority
+Reference ID: `lifecycle-and-change-workflow` · Version: 2026-12-03 · Topics: workflow, authority
 
 Flexible exploration, planning and implementation with coherent graph proposals, explicit artifact responsibilities, and unchanged authority boundaries.
 
