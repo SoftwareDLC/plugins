@@ -21,8 +21,9 @@ prefix) instead.
 Evaluators are evaluation roles, named by role ID (`change_reviewer`,
 `finding_verifier`, `regression_runner`, …). A project may define its own;
 in Claude Code this plugin also ships the general ones, and a project's role
-of the same name comes first. A role neither provides is not run: report it
-as an omission.
+of the same name comes first. Codex reads custom agents only from a project's
+`.codex/agents`, where `sdlc-agents setup` writes the same general roles. A
+role neither provides is not run: report it as an omission.
 
 In Claude Code:
 
