@@ -1,5 +1,5 @@
 name: Report a problem or ask a question
-description: Report a problem with a SoftwareDLC plugin, or ask a question about it. Everyone can read issues here.
+description: Report a problem with a SoftwareDLC plugin, npm package (@software-dlc/cli, @software-dlc/agents) or VS Code extension, or ask a question about one. Everyone can read issues here.
 body:
   - type: markdown
     attributes:
@@ -15,5 +15,5 @@ body:
   - type: input
     id: version
     attributes:
-      label: Plugin and version
-      description: The plugin's name and version, as /plugin shows them.
+      label: Tool and version
+      description: The tool's name and version. A plugin's, as /plugin shows them; the npm packages', from sdlc --version and sdlc-agents --version; the VS Code extension's, from its Extensions page.
