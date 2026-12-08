@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Backlog Steward'
+  short_description: 'Keep task records and thread state honest'
+  default_prompt: 'Use $backlog-steward to park threads that stopped and send overrun tasks to their owners.'

@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Diagnosing Failures'
+  short_description: 'Prove the root cause before fixing a failure'
+  default_prompt: 'Use $diagnosing-failures to prove the root cause of this failure before changing code.'

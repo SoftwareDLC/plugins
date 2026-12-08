@@ -1,0 +1,4 @@
+interface:
+  display_name: 'SDLC Manager'
+  short_description: 'Establish your development lifecycle and report where work loses time'
+  default_prompt: 'Use $sdlc-manager to establish how this repository develops software and show me where work waits or gets redone.'

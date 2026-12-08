@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Promote to Staging'
+  short_description: 'Take your turn in the staging promotion queue'
+  default_prompt: 'Use $promote-staging to take my turn in the staging queue for my landed work.'

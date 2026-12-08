@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Delivery Manager'
+  short_description: 'Oversee every agent thread and queue, and report what is blocked'
+  default_prompt: 'Use $delivery-manager to look at what my agents are doing, find what is blocked or piling up, and tell me what to do about it.'

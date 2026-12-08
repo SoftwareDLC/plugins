@@ -32,6 +32,26 @@ that links the two. This plugin brings that graph into Claude Code:
   repository's own copy, for you to run in your own terminal. Then it runs
   `sdlc start`, which reads the folder you want SoftwareDLC in and changes
   nothing, and walks you through the setup it recommends.
+- **Run many agents on one machine.** The standing role skills let Claude
+  keep several agents' work moving. With the SoftwareDLC coordination engine
+  (`@software-dlc/agents`, its command `sdlc-agents`), `delivery-manager`
+  oversees all agent work and tells you what changed, `merge-manager` lands
+  other threads' work through a promotion queue in batches, and
+  `backlog-steward` keeps task records and thread state honest; these three
+  need the engine. `local-systems-manager` profiles your machine and says how
+  many agent sessions fit, and `sdlc-manager` records how your team develops
+  software and reports where work waits; both run without the engine and use
+  it when it is installed.
+- **Check your agents' work.** `verify-before-claiming` has Claude check fresh
+  evidence before it says work passes or is done, and `diagnosing-failures`
+  has it prove a failure's cause before it changes code. With the engine,
+  `evaluate-change` reviews a change with the reviewer agents your project
+  provides and records their verified findings (`sdlc-agents evaluation`);
+  a review role your project lacks is reported as left out. `triager` works the backlog
+  of issues nobody owns, and `promote-staging` takes your turn in the staging
+  queue; the engine deploys staging only from a repository that carries the
+  engine itself, so with the installed engine the deploy stays your
+  project's own.
 
 ## Install
 
@@ -47,7 +67,10 @@ npm install -g @software-dlc/cli@latest
 ```
 
 The plugin's launcher never installs or builds anything, and its skills ask
-Claude to leave every install, update and approval to you. In a Git
+Claude to leave every install or update of SoftwareDLC's tools, and every
+approval, to you. The one install a skill makes is `merge-manager`'s: it
+installs your project's own dependencies, the way your project does, in the
+worktree where it checks a batch. In a Git
 repository on Node.js 22 or newer, until the tool is installed, the local
 server stays connected with no tools, and its instructions ask Claude to tell
 you the step to take. On an older Node.js, the server fails to start.
@@ -61,6 +84,26 @@ sdlc allow-mcp            # in the repository; --list and --revoke show and undo
 
 Until then it runs the copy on your `PATH`. Restart the Claude Code session
 after approving.
+
+Coordinating several agents in a repository, and the `delivery-manager`,
+`merge-manager`, `backlog-steward`, `evaluate-change`, `triager` and
+`promote-staging` skills, need the coordination engine
+beside the `sdlc` command line. It also needs Python 3.9 or newer as
+`python3`. Install it, then set the repository up, in your own terminal:
+
+```bash
+npm install -g @software-dlc/agents
+sdlc-agents setup         # in the repository
+```
+
+`sdlc-agents setup` shows its whole plan and writes nothing until you
+confirm. It then writes the engine's settings
+(`sdlc-coordination/project.json`), a managed SoftwareDLC rules section in
+the repository's `AGENTS.md` (with an `@AGENTS.md` line in `CLAUDE.md`),
+your agent providers' repository hooks and a Git pre-push guard, permission
+rules for your agents (in `.claude/settings.json` and
+`.codex/rules/sdlc-agents.rules`), and starts the local graph. It then shows
+the commit that adds these files to the repository.
 
 ## What the plugin runs, sends and stores
 
@@ -76,7 +119,22 @@ after approving.
   `softwaredlc-setup`, the checks `node --version` and `command -v sdlc`, and,
   there and in `local-graph-start`, the read-only `sdlc start`; and,
   in `local-graph-start`, scripts Claude writes to read your code into the
-  graph.
+  graph; and, in the standing role skills, `sdlc-agents` commands, the
+  operating system and `git` checks they use to observe your machine and
+  repository, read-only GitHub CLI (`gh`) queries and, where you connected
+  them, your hosting provider's command line, which use your own sign-in to
+  those services, `git worktree add` for the worktree `delivery-manager` and
+  `merge-manager` work in, your project's dependency install in
+  `merge-manager`'s batch worktree, and removal of a stale Git `index.lock`
+  that `merge-manager` finds blocking a batch; and, in `evaluate-change`,
+  `triager` and `promote-staging`, `sdlc-agents` commands, with
+  `evaluate-change` starting reviewer agents in your session and running
+  your project's tests only in a disposable worktree it adds with `git
+  worktree add`, and `triager` reading `git log` for an issue's files, and the
+  checks `verify-before-claiming` and `diagnosing-failures` ask for: your
+  project's own tests and builds, a walk of your app in Claude's browser tool
+  before it asks you to try something, and a `git stash` run against the old
+  code when diagnosing a failure.
 - **Sends to SoftwareDLC.** The `softwaredlc-hosted` connector is on by
   default and connects to `https://www.softwaredlc.com/api/mcp`. Until you sign
   in with `/mcp`, the service answers only with a sign-in request. Once you sign
@@ -92,6 +150,14 @@ after approving.
   `.git/sdlc/`, two lines that `local-graph-start` adds to `.git/info/exclude`
   to keep those folders out of Git, and your repository approvals in
   `~/.config/softwaredlc/mcp-approvals.json` (or under `$XDG_CONFIG_HOME`).
+  The standing role skills, `triager` and `promote-staging` add their logs, reports and profiles under the
+  repository's Git-ignored `.sdlc/` (`.sdlc/reports/<role>/`,
+  `.sdlc/lifecycle-profile.md`), listing `/.sdlc/` in `.git/info/exclude`,
+  and `local-systems-manager` writes `~/.sdlc/machine-profile.md`. The
+  engine keeps its coordination records under the repository's `.git`
+  folder and in the Git-ignored `.agent-tasks/` of each worktree, and
+  `evaluate-change`'s runs and findings under the repository's
+  `.agent-evaluation/`.
 
 To use only the local tools, turn `softwaredlc-hosted` off in `/mcp`.
 

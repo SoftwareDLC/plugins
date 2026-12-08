@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Triager'
+  short_description: 'Drain the unowned issue backlog'
+  default_prompt: 'Use $triager to merge duplicate issues, close stale ones with evidence, and propose fix threads.'

@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Evaluate Change'
+  short_description: 'Coordinate producer-runner evaluations'
+  default_prompt: 'Use $evaluate-change to coordinate a producer-runner evaluation with shared scenario artifacts.'

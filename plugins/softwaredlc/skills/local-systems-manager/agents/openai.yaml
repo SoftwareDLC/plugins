@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Local Systems Manager'
+  short_description: 'Fit your machine and local agent setup, and report where it loses time'
+  default_prompt: 'Use $local-systems-manager to profile this machine and tell me how many agent sessions and builds it can run at once.'

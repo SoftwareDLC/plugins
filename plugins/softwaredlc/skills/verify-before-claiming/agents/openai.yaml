@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Verify Before Claiming'
+  short_description: 'Check fresh evidence before reporting a result'
+  default_prompt: 'Use $verify-before-claiming to check fresh evidence before reporting that this work passes or is done.'

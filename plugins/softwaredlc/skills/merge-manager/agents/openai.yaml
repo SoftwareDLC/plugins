@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Merge Manager'
+  short_description: 'Land waiting work from other threads in reviewed batches'
+  default_prompt: 'Use $merge-manager to manage the main promotion queue and land the waiting entries in batches.'
