@@ -45,9 +45,11 @@ that links the two. This plugin brings that graph into Claude Code:
 - **Check your agents' work.** `verify-before-claiming` has Claude check fresh
   evidence before it says work passes or is done, and `diagnosing-failures`
   has it prove a failure's cause before it changes code. With the engine,
-  `evaluate-change` reviews a change with the reviewer agents your project
-  provides and records their verified findings (`sdlc-agents evaluation`);
-  a review role your project lacks is reported as left out. `triager` works the backlog
+  `evaluate-change` reviews a change with reviewer agents and records their
+  verified findings (`sdlc-agents evaluation`). The plugin ships 24 of them
+  in Claude Code (`softwaredlc:change-reviewer`, `softwaredlc:finding-verifier`
+  and others); a role your project defines under the same name is used
+  instead, and a role neither provides is reported as left out. `triager` works the backlog
   of issues nobody owns, and `promote-staging` takes your turn in the staging
   queue; the engine deploys staging only from a repository that carries the
   engine itself, so with the installed engine the deploy stays your

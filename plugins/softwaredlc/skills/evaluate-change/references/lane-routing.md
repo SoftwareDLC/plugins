@@ -28,9 +28,11 @@ its producer again.
 | Legal text, licences, notices, or code that handles personal data or payment         | Shared role `legal_flagger`, surfaces in prompt             | `finding_verifier`                |
 | Material, disputed, security, or blocking candidate finding                          | Originating producer/runner evidence                        | `finding_verifier`                |
 
-These are the project's evaluation roles. A role the project has not
-installed is not run; report it as an omission. In Claude Code each role is a
-subagent with the hyphenated name (`change-reviewer`).
+These roles come from the project or, in Claude Code, from this plugin, and a
+project's role of the same name comes first. A role neither provides is not run; report it
+as an omission. In Claude Code each role is a subagent with the hyphenated
+name: the project's own (`change-reviewer`), or this plugin's, which carries
+the plugin's prefix (`softwaredlc:change-reviewer`).
 Producer registration in a run does not authorize finding ingestion. Producers
 return candidate artifacts to the coordinator, which remains responsible for
 validation, fingerprinting, persistence, and runner resumption.

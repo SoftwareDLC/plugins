@@ -18,9 +18,11 @@ answers that the repository carries its own coordination engine, use the
 repository's own copy of this skill (the same name, without the plugin's
 prefix) instead.
 
-Evaluators are the project's evaluation roles, named by role ID
-(`change_reviewer`, `finding_verifier`, `regression_runner`, …). A role the
-project has not installed is not run: report it as an omission.
+Evaluators are evaluation roles, named by role ID (`change_reviewer`,
+`finding_verifier`, `regression_runner`, …). A project may define its own;
+in Claude Code this plugin also ships the general ones, and a project's role
+of the same name comes first. A role neither provides is not run: report it
+as an omission.
 
 In Claude Code:
 
@@ -28,7 +30,9 @@ In Claude Code:
   lookup, ingestion, verification routing, or finalization to a subagent.
 - Role IDs keep their underscore spelling in `--roles`, `--agent`, finding
   records, and reports. Delegate with the Agent tool to the subagent with the
-  hyphenated name (`regression-runner`).
+  hyphenated name: the project's own (`regression-runner`) when it has one,
+  otherwise this plugin's, which carries the plugin's prefix
+  (`softwaredlc:regression-runner`).
 - Run at most three evaluators at once. Launch independent read-only lanes in
   one message; keep stateful runtime lanes serialized.
 - A lane's result arrives as the subagent's hand-back message. A lane is
@@ -95,6 +99,12 @@ In Claude Code:
   environment state, branch state, commits, or pull requests.
 - Keep runtime-mutating lanes serialized until the project proves each lane
   gets its own browser sessions, auth, and storage.
+- A lane that uses pages by hand (`ux_reviewer`, `customer_simulator`, and
+  any runner whose case needs a browser) uses only an agent browser: name in
+  its prompt the project's own headless browser MCP server, one that keeps no
+  saved sign-in and cannot reach production. Without one, run only the lanes
+  the project's own browser test commands cover, and report the others as
+  omissions; never hand a lane the user's own browser.
 - Wait for requested evaluators and preserve failures or interruptions as
   evidence.
 
@@ -152,7 +162,7 @@ sdlc-agents evaluation finalize --run-id <run-id> --outcome interrupted
 
 Report the checkpoint, selected lanes, verified findings, rejected or duplicate
 findings, reused and synthesized artifact IDs, requests, commands, omissions
-(roles not installed among them), environment limitations, and whether the
+(roles neither the project nor the plugin provides among them), environment limitations, and whether the
 current source still matches the evaluated checkpoint.
 
 Close the evaluation slice with one explicit `Next slice` state: `Required`,

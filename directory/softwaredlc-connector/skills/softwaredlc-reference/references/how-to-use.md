@@ -3,7 +3,7 @@
 
 Reference ID: `how-to-use` · Version: 2026-12-03 · Topics: workflow, overview
 
-Three ways to start and reach a first reviewed change: in the hosted app, with a click-by-click first change from invitation to merge, on your own machine with the sdlc command line, and with your AI agent, plus what to do when a step is refused.
+Three ways to start and reach a first reviewed change: in the hosted app, with a click-by-click first change from invitation to merge, on your own machine with the sdlc command line, and with your AI agent; how to coordinate several agents in one repository; and what to do when a step is refused.
 
 ## Choose a path
 
@@ -13,6 +13,7 @@ There are three ways to use SoftwareDLC, and they share one graph model: in the 
 The hosted app is for teams: shared projects, branches, pull requests and reviews in the browser. It needs a SoftwareDLC account.
 The sdlc command line keeps a graph of your code on your machine: its files in folders Git ignores and its history under your repository’s .git folder. It needs no account, and its local graph commands send nothing over the network; only its hosted commands, such as sign-in and sync with a hosted project, do.
 Your AI agent can work in either. On your machine it edits the local graph, and you review its changes with sdlc workspace diff. In the hosted app its changes arrive as a proposal that people review and accept.
+When several agents work in one repository at once, SoftwareDLC’s coordination engine coordinates them on your machine; see Coordinate several agents on your machine below.
 
 ## In the hosted app
 
@@ -87,6 +88,19 @@ Section ID: `local-cli` (workflow)
 5. Review a change before you keep it: sdlc workspace diff lists the edits since the last commit, sdlc workspace validate checks them, and sdlc workspace commit --message "<what changed>" records them in the local graph’s history.
 sdlc --help lists the local commands first, and sdlc workspace --help lists the workspace subcommands.
 
+## Coordinate several agents on your machine
+
+Section ID: `several-agents` (workflow)
+
+When several coding agents work in one repository at once, SoftwareDLC’s coordination engine, the @software-dlc/agents package (in Beta, like SoftwareDLC), coordinates them. It records what each agent’s thread is doing and waiting on, checks that two threads do not change the same files, lands their work on your integration branch one at a time through a queue, and runs heavy checks one at a time. It runs on your machine and needs no SoftwareDLC account.
+1. Install Node.js 22 or newer and Python 3.9 or newer as python3, then both packages in your own terminal: npm install -g @software-dlc/cli @software-dlc/agents.
+2. At the top of your repository, run sdlc-agents setup yourself. It shows what it would do and writes nothing until you confirm. It writes the settings in sdlc-coordination/project.json, adds the agents’ workflow rules to AGENTS.md, registers the agent tools’ hooks, and starts the local graph. Your agents then follow those rules themselves, such as claiming the files a task changes before changing them.
+3. Commit the files setup lists, as it prints: new worktrees read the committed copy.
+4. Give each agent’s thread its own branch, in its own worktree beside the main checkout, such as git worktree add -b fix-login ../.sdlc-worktrees/fix-login. Inside Claude Code or Codex the engine knows which thread runs a command; anywhere else, name the thread first, such as export SDLC_AGENT_THREAD=me:login.
+5. See who is doing what: sdlc-agents status show --all lists the recent threads and every open hold, and sdlc-agents conflicts checks whether your work overlaps anyone’s.
+6. Each thread lands its finished work through the queue: sdlc-agents promote join main --check "<your tests>", then sdlc-agents promote land --note "<what changed>" when its turn comes. main names the queue, whatever your integration branch is called. Pushing the integration branch to your remote stays yours.
+sdlc-agents --help lists every command, and the @software-dlc/agents package’s README on npm walks through setup, the agents’ daily loop and sdlc-agents uninstall.
+
 ## With your AI agent
 
 Section ID: `ai-agents` (workflow)
@@ -95,11 +109,6 @@ Section ID: `ai-agents` (workflow)
 2. Ask about SoftwareDLC: the connector’s search_sdlc_reference and fetch_sdlc_reference tools read these docs and need no project. The plugin’s softwaredlc-reference skill carries the same text and needs no sign-in at all.
 3. Ask about your projects: once you sign in, list_targets lists the organizations, projects and branches you can read, and search_branch searches the branch you pick.
 4. Propose a change for review: on a repository bound to a SoftwareDLC project, the plugin’s sdlc-worktree skill lets your agent edit, validate and compare the graph in an isolated AI worktree. Applying, committing and merging the change stay with people.
-
-## Exact API and MCP contracts
-
-Section ID: `exact-contracts` (definitions)
-
 The Developers reference at /developers lists the exact API and MCP contracts, scopes and limits. It needs you to sign in.
 The public graph schema vocabulary (reference public-graph-schema) lists every public node type and relationship type, with the pairs each relationship allows.
 
