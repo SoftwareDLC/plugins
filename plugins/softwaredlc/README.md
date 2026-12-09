@@ -12,6 +12,16 @@ that links the two. This plugin brings that graph into Claude Code:
   with no SoftwareDLC account. The graph lives in Git-ignored folders of one
   repository, with its history under that repository's `.git` folder, and
   nothing is committed to your repositories.
+- **Draft customer guidance from your graph.** The `customer-graph-drafting`
+  skill has Claude write customer graph entries for one journey of your
+  local graph: what each feature, page, task and term means to your
+  customers, in their words, leaving out how the product is built. Its check,
+  `sdlc workspace customer validate`, refuses the internal names, file paths
+  and copied text it can match; it cannot catch an internal detail put in
+  other words, so you read each entry in the review packet Claude writes.
+  Whether customers may see a word the check refuses is your decision.
+  Approving and publishing entries for your customers' agents are not
+  available yet.
 - **Work on a bound repository.** The `sdlc-worktree` skill and its local MCP
   server let Claude inspect, edit, validate and compare the SDLC graph of a
   repository you have bound to a SoftwareDLC project, in an isolated AI
@@ -124,7 +134,9 @@ the commit that adds these files to the repository.
   `softwaredlc-setup`, the checks `node --version` and `command -v sdlc`, and,
   there and in `local-graph-start`, the read-only `sdlc start`; and,
   in `local-graph-start`, scripts Claude writes to read your code into the
-  graph; and, in the standing role skills, `sdlc-agents` commands, the
+  graph; and, in `customer-graph-drafting`, `sdlc workspace customer`
+  commands and the entry files and review packet Claude writes in a
+  scratch folder; and, in the standing role skills, `sdlc-agents` commands, the
   operating system and `git` checks they use to observe your machine and
   repository, read-only GitHub CLI (`gh`) queries and, where you connected
   them, your hosting provider's command line, which use your own sign-in to
@@ -149,7 +161,8 @@ the commit that adds these files to the repository.
   use as described in its Privacy Policy. The local server sends
   graph changes to the SoftwareDLC service only for a repository you have bound
   to a SoftwareDLC project, with that binding's credential. A local graph made
-  with `local-graph-start` sends nothing.
+  with `local-graph-start` sends nothing, and neither do the customer entries
+  `customer-graph-drafting` writes into it.
 - **Stores on your machine.** Graph files in the repository's Git-ignored
   SoftwareDLC folders (`sdlc/` and `.sdlc/`), the local graph's history in
   `.git/sdlc/`, two lines that `local-graph-start` adds to `.git/info/exclude`

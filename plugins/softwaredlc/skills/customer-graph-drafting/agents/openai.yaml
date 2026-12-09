@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Customer Graph Drafting'
+  short_description: 'Draft customer graph entries from a journey of the local graph'
+  default_prompt: 'Use $customer-graph-drafting to draft customer graph entries for one journey of this graph and write their review packet.'
