@@ -32,10 +32,15 @@ environment declared"`), and stop. Held turns need no `deploy` settings.
 
 Every form of `sdlc-agents promote deploy`, `--rebuild` included, runs only
 from a checkout that carries the engine itself, so the installed engine
-always refuses it, before the turn starts. With the installed engine, this
-skill keeps staging turns ordered through the queue and takes held turns
-(staging work that is not a deploy); the deploy and any rebuild are the
-project's own. When `promote deploy` refuses, follow step 3's last sentence.
+always refuses it, and refuses `promote join staging` unless the join is
+held (`--hold`), before any queue step. With the installed engine, staging
+follows the integration branch once the user pushes it, through their deploy
+host's Git integration or their CI: after landing, tell the user what landed
+and that it waits for that push (`sdlc-agents status needs-user --because
+authority "Push <integration branch> to deploy <commit> to staging"`), and
+use this skill only for held turns (staging work that is not a deploy).
+Never replace the pre-push guard, change Git's hooks, or loosen a push deny
+rule to get around a refusal, and never propose it.
 
 ## Take your turn
 
@@ -78,9 +83,8 @@ project's own. When `promote deploy` refuses, follow step 3's last sentence.
    commit, and runs the project's smoke check against it. If the integration
    branch moved during the build and only `project.json` changed, it deploys
    again once by itself, keeping your turn; its result shows `rerun_of`. If
-   it refuses before the turn starts (a `promote deploy refuses:` message,
-   or a Git error about the engine's own folder, as with the installed
-   engine), give up your place with `sdlc-agents promote leave staging
+   it refuses before the turn starts (a `promote deploy refuses:` message;
+   the installed engine never gets here, see above), give up your place with `sdlc-agents promote leave staging
    --outcome left "deploy refused: <its message>"` so the next thread goes,
    log a `stop`, and tell the user the deploy is theirs to run the project's
    own way, naming the commit.
