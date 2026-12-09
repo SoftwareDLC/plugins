@@ -147,9 +147,12 @@ add one "Fix <collection>: …" proposal instead and drop your single-issue
 ones for it. Change the set one proposal at a time, so you keep what others
 put there (`<worktree>` is the absolute path of your registered worktree):
 
-- add or replace one: `sdlc-agents status --repo <worktree> spinoff --title "<title>" --prompt "<prompt>"`
-  (repeat the pair for several); a proposal of the same title is replaced in
-  place;
+- add or replace one: `sdlc-agents status --repo <worktree> spinoff --title "<title>" --prompt "<prompt>"
+  --issue <id>…`, with one `--issue` for each issue the thread is to fix; a
+  proposal of the same title is replaced in place. Only those issues, and any
+  the title names, are the proposal's: an issue its prompt only mentions is
+  context, so it gets no claim step and does not count as proposed (the
+  result's `context_only` names any it left so);
 - take one off: `sdlc-agents status --repo <worktree> spinoff --drop "<title>"`.
 
 `status spinoff --json <file>` and `--clear` replace or withdraw the whole
@@ -160,8 +163,9 @@ set; use them only to rebuild a set you have just read whole. Each round:
 2. Add the new ones. A set holds at most eight, and an add past that is
    refused: drop your oldest collection proposals first, then the oldest
    fix-thread proposals for single issues, never a role split. When a
-   single issue's proposal joins a collection you propose, name the issue in
-   your proposal's prompt and drop its own.
+   single issue's proposal joins a collection you propose, add your
+   proposal again with that issue among its `--issue`s, name it in the
+   prompt, and drop its own.
 
 Name the titles you added and removed in this round's note.
 

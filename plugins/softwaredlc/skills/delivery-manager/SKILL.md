@@ -312,8 +312,10 @@ no role owns. Give each one a fix thread the user can start from your card:
 4. Each round, drop the proposal once its `fix-<issue>` task is claimed, the
    issue is resolved, or it was routed to an owner.
 
-`sdlc-agents status spinoff --title … --prompt …` adds to your set, replacing
-a proposal of the same title, and `--drop "<title>"` takes one off, so the
+`sdlc-agents status spinoff --title … --prompt … --issue <id>` adds to your set,
+replacing a proposal of the same title; give each issue the thread fixes as an
+`--issue`, as an issue its prompt only mentions is context and gets no claim
+step. `--drop "<title>"` takes one off, so the
 proposals `issue file` and `stuck` add stay (`--json` and `--clear` replace or
 withdraw the whole set). A set holds eight, and an add past that is refused:
 drop your oldest fix-thread proposals first, never a role split. In the
