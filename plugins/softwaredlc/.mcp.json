@@ -9,7 +9,7 @@
       "url": "https://www.softwaredlc.com/api/mcp",
       "headers": {
         "SDLC-Sign-In": "required",
-        "SDLC-Client": "claude-plugin/0.15.1",
+        "SDLC-Client": "claude-plugin/0.15.2",
         "SDLC-API-Version": "2026-10-15"
       }
     }

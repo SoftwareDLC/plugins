@@ -55,6 +55,12 @@ rule to get around a refusal, and never propose it.
    `sdlc-agents promote join staging --hold --note "<what>" --for <minutes>`
    instead: no other turn carries that entry and no manager runs a turn over
    it, and `--for` is how long it should take, which `promote status` shows.
+   Where the project's `verification-policy.json` declares `held_tests`, also
+   name what the turn runs with `--for-test <key>`, or `--for-test none` for a
+   turn that runs no test. A test with a perf-branch path (`perf: true`) is
+   refused, with the perf-branch commands that run it without holding
+   staging; hold staging for it only when that path cannot serve now, with
+   `--staging-fallback "<why>"`, which `promote status staging` counts.
    It lets one deploy go first, which carries every deploy waiting, then
    takes its place. When your turn comes, start it with `sdlc-agents promote
    start staging`, renew it with `sdlc-agents promote renew staging` every
@@ -166,7 +172,8 @@ rebuild another branch's deployment. So:
    engine the rebuild is the project's own: tell the user staging needs
    rebuilding for `<NAME>`, the project's own way, and do not join for it.
    Where the repository carries the engine, join with `sdlc-agents promote
-   join staging --hold --note "rebuild for <NAME>"`, start the turn, and run
+   join staging --hold --for-test none --note "rebuild for <NAME>"`, start the
+   turn, and run
    `sdlc-agents promote deploy --rebuild` from the main checkout. It pushes
    nothing: it rebuilds staging's own head through the project's staging
    deploy hook, confirms the new deployment, smoke-checks it, records it and
