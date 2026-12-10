@@ -24,7 +24,9 @@ A required field such as table.definition is required inside the node type's own
 Choose the narrowest relationship that preserves the intended meaning.
 Each relationship type section lists the source and target node types it allows; an edge between any other pair is refused.
 A local project may declare its own node and relation types in its sdlc-definitions/ folder; before modeling it, run sdlc workspace definitions to list them. Where a declared type names exactly what the code shows, use it rather than a looser built-in path; use a built-in type for everything else; when neither fits, draft a definition for the project's owners to review. Never drop a relationship or record it only in a description because no type fits.
-A local project may also declare fields a built-in node type lacks, such as an async_operation's message transport, in a fields definition under sdlc-definitions/fields/; a node of a type the definition lists carries them in its data under content_fields, keyed by the definition id, as the definition_hash it pins and its values. Prefer a built-in field when one fits, and declare fields rather than writing such a fact into a label or description. A graph holding declared fields needs sdlc 0.211.0 or newer, and hosted graphs cannot hold declared fields yet. A definition file copied unchanged from another project is the same version only where that project declares the same namespace.
+A local project may also declare fields a built-in node type lacks, such as a queue's visibility timeout, in a fields definition under sdlc-definitions/fields/; a node of a type the definition lists carries them in its data under content_fields, keyed by the definition id, as the definition_hash it pins and its values. Prefer a built-in field when one fits, and declare fields rather than writing such a fact into a label or description. A graph holding declared fields needs sdlc 0.211.0 or newer, and hosted graphs cannot hold declared fields yet. A definition file copied unchanged from another project is the same version only where that project declares the same namespace.
+Model a serverless cloud backend with these shapes: a queue, topic, table, or collection whose events start a function executes that function (or an async_operation), as an SQS event source mapping, an SNS subscription, or a DynamoDB stream starts a Lambda; an outside system that sends messages to a topic or queue of the modeled system publishes to or writes_to it, and one that consumes them reads_from it, as a partner sending to an SNS topic or reading an SQS queue; an http_operation, rpc_operation, or async_operation reads_from or writes_to the table, collection, or bucket it touches, as an API Gateway route or AppSync resolver reads a DynamoDB table or writes an S3 bucket; a page depends_on a shared library; a DynamoDB, MongoDB, Firestore, or Cosmos DB table is a collection, with its partition key, sort key, secondary indexes, and stream recorded under data.collection.keys; and an async_operation names its message transport (sqs, sns, eventbridge, kinesis, kafka, dynamodb_stream, iot, websocket, webhook, or other) in data.async_operation.transport.
+Some vocabulary is gated: a graph using it needs a publisher that admits the capability. The cloud backend shapes need relationship.event_triggers (for a collection stream), relationship.resource_triggers, relationship.system_messaging, relationship.operation_resources, relationship.page_library, data.collection.keys, and data.async_operation.transport.
 Treat the canonical graph examples as conceptual guidance, not writable payload schemas; the minimal data blocks in node type sections are valid data.
 
 ## Canonical examples
@@ -70,10 +72,10 @@ message_broker: A logical asynchronous messaging boundary that owns topics and q
 cache: A logical cache boundary for transient, derived, or edge-cached data.
 website: A public or internal web user-interface surface.
 app: An installed mobile or desktop client that is not served as a website, with its platform, framework, and distribution.
-library: A reusable code package other code depends on and that is not deployed on its own, first-party or from a registry in any ecosystem, with its optional package name, ecosystem, version, and license. A library, component or function that calls a container whose operations are not modeled uses that container; once they are, it uses each operation instead.
+library: A reusable code package other code depends on and that is not deployed on its own, first-party or from a registry in any ecosystem, with its optional package name, ecosystem, version, and license. A library, component or function that calls a container whose operations are not modeled uses that container; once they are, the component or function inside the library uses each operation instead, since a library has no edge to an operation.
 api_gateway: An API ingress boundary in front of downstream services or containers.
-table: A relational table inside a logical database boundary.
-collection: A NoSQL document or key-value collection inside a database boundary.
+table: A relational table inside a logical database boundary. A DynamoDB, MongoDB, Firestore or Cosmos DB table is a collection.
+collection: A NoSQL key-value or document collection inside a database boundary, such as a DynamoDB table, a MongoDB or Firestore collection, or a Cosmos DB container.
 bucket: An addressable object-store container that holds files or blob objects.
 topic: A publish/subscribe topic, stream, or event channel.
 queue: A point-to-point queue or dead-letter queue for asynchronous work.
@@ -300,7 +302,7 @@ Minimal valid data: {"label":"Orders mobile app","app":{"platform":"ios"}}
 
 Section ID: `schema.node-types.library` (node_type)
 
-A reusable code package other code depends on and that is not deployed on its own, first-party or from a registry in any ecosystem, with its optional package name, ecosystem, version, and license. A library, component or function that calls a container whose operations are not modeled uses that container; once they are, it uses each operation instead.
+A reusable code package other code depends on and that is not deployed on its own, first-party or from a registry in any ecosystem, with its optional package name, ecosystem, version, and license. A library, component or function that calls a container whose operations are not modeled uses that container; once they are, the component or function inside the library uses each operation instead, since a library has no edge to an operation.
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: none
@@ -320,7 +322,7 @@ Optional fields under data: api_gateway.name (string); api_gateway.openapi (obje
 
 Section ID: `schema.node-types.table` (node_type)
 
-A relational table inside a logical database boundary.
+A relational table inside a logical database boundary. A DynamoDB, MongoDB, Firestore or Cosmos DB table is a collection.
 
 Allowed parent types: database (or none, at the top level)
 Required fields under data: table.definition
@@ -332,11 +334,11 @@ Minimal valid data: {"label":"orders","table":{"definition":{"type":"create","ke
 
 Section ID: `schema.node-types.collection` (node_type)
 
-A NoSQL document or key-value collection inside a database boundary.
+A NoSQL key-value or document collection inside a database boundary, such as a DynamoDB table, a MongoDB or Firestore collection, or a Cosmos DB container.
 
 Allowed parent types: database (or none, at the top level)
 Required fields under data: none
-Optional fields under data: collection.name (string); collection.document_schema_ref (string)
+Optional fields under data: collection.name (string); collection.document_schema_ref (string); collection.keys (object)
 
 ## Node type: bucket
 
@@ -448,8 +450,8 @@ An asynchronous operation contract identified by action and messaging semantics.
 Allowed parent types: workload, container, api_gateway, website, app, page, ui_component_definition, ui_frame, component (or none, at the top level)
 Required fields under data: async_operation.name
 The data.async_operation block is optional; a node that carries it gives every field above.
-Optional fields under data: async_operation.operation_id (string); async_operation.asyncapi_operation (object); async_operation.asyncapi_doc_ref (string); async_operation.action (string); async_operation.summary (string); async_operation.description (string); async_operation.examples (list of object)
-Optional values: async_operation.action (one of: send, receive)
+Optional fields under data: async_operation.operation_id (string); async_operation.asyncapi_operation (object); async_operation.asyncapi_doc_ref (string); async_operation.action (string); async_operation.transport (string); async_operation.summary (string); async_operation.description (string); async_operation.examples (list of object)
+Optional values: async_operation.action (one of: send, receive); async_operation.transport (one of: sqs, sns, eventbridge, kinesis, kafka, dynamodb_stream, iot, websocket, webhook, other)
 Minimal valid data: {"label":"Consume order update","async_operation":{"name":"Consume order update","action":"receive"}}
 
 ## Node type: rpc_operation
@@ -662,7 +664,7 @@ Allowed node pairs (source -> targets):
 - topic -> topic, function
 - queue -> queue, function
 - component -> library, api_gateway, component, ui_component_definition
-- page -> api_gateway, page
+- page -> api_gateway, page, library
 - ui_component_definition -> ui_component_definition, component
 - ui_frame -> database, api_gateway, ui_frame
 - function -> system, database, object_store, message_broker, cache, library, function
@@ -768,6 +770,7 @@ Section ID: `schema.relationship-types.reads_from` (relationship_type)
 The source retrieves state or content from the target data resource.
 
 Allowed node pairs (source -> targets):
+- system -> topic, queue
 - container -> database, object_store, cache
 - workload -> database, object_store, cache
 - website -> database, object_store, cache
@@ -776,9 +779,9 @@ Allowed node pairs (source -> targets):
 - component -> cache, table, collection, bucket, queue
 - ui_frame -> database
 - function -> database, object_store, cache, table, collection, bucket, queue
-- http_operation -> database, object_store, cache
-- async_operation -> database, object_store, cache, topic, queue
-- rpc_operation -> database, object_store, cache
+- http_operation -> database, object_store, cache, table, collection, bucket
+- async_operation -> database, object_store, cache, table, collection, bucket, topic, queue
+- rpc_operation -> database, object_store, cache, table, collection, bucket
 - job -> database, object_store, cache, table, collection, bucket
 - code -> database, object_store, cache, table, collection, bucket, queue
 
@@ -789,6 +792,7 @@ Section ID: `schema.relationship-types.writes_to` (relationship_type)
 The source persists or transmits state to the target data resource.
 
 Allowed node pairs (source -> targets):
+- system -> topic, queue
 - container -> database, object_store, cache
 - workload -> database, object_store, cache
 - website -> database, object_store, cache
@@ -797,9 +801,9 @@ Allowed node pairs (source -> targets):
 - component -> cache, table, collection, bucket, topic, queue
 - ui_frame -> database
 - function -> database, object_store, cache, table, collection, bucket, topic, queue
-- http_operation -> database, object_store, cache
-- async_operation -> database, object_store, cache, topic, queue
-- rpc_operation -> database, object_store, cache
+- http_operation -> database, object_store, cache, table, collection, bucket
+- async_operation -> database, object_store, cache, table, collection, bucket, topic, queue
+- rpc_operation -> database, object_store, cache, table, collection, bucket
 - job -> database, object_store, cache, table, collection, bucket, topic, queue
 - code -> database, object_store, cache, table, collection, bucket, topic, queue
 
@@ -820,8 +824,9 @@ Allowed node pairs (source -> targets):
 - api_gateway -> function, http_operation, async_operation, rpc_operation
 - collection -> function, async_operation
 - bucket -> function, async_operation
-- topic -> async_operation
-- queue -> async_operation
+- table -> function, async_operation
+- topic -> async_operation, function
+- queue -> async_operation, function
 - component -> function, http_operation, async_operation, rpc_operation
 - page -> function, http_operation, async_operation, rpc_operation
 - ui_frame -> function, http_operation, async_operation, rpc_operation
@@ -875,6 +880,7 @@ Section ID: `schema.relationship-types.publishes` (relationship_type)
 The source emits messages or events to the target topic or queue.
 
 Allowed node pairs (source -> targets):
+- system -> topic, queue
 - component -> topic, queue
 - function -> topic, queue
 - async_operation -> topic, queue

@@ -160,8 +160,11 @@ it cannot tell a wrong parent of an allowed type:
    work, and `component` nodes only to name a major module. A function an
    operation runs either sits under that operation, with no edge between
    them, or beside it, with an `executes` edge: never both;
-5. under each `database`, its `table` nodes; under each `website` or `app`,
-   its `page` nodes, one per UI route;
+5. under each `database`, its `table` nodes; a DynamoDB, MongoDB,
+   Firestore or Cosmos DB table is a `collection`, never a `table` (a
+   `table` carries a SQL definition), with its keys in
+   `"collection": {"name": "…", "keys": {"partition_key": {"name": "pk", "type": "string"}, "sort_key": {"name": "sk"}, "indexes": [{"name": "byCustomer", "partition_key": {"name": "customerId"}}], "stream": true}}`;
+   under each `website` or `app`, its `page` nodes, one per UI route;
 6. the relationships between them.
 
 A database the code connects to but no repository in scope defines still
@@ -198,17 +201,30 @@ first graph mostly needs:
 - an operation `executes` a `function` that does not sit under it;
 - a `function` `reads_from` or `writes_to` a `table`, `uses` or `executes`
   another function, and `publishes` to a broker's `topic` or `queue`;
-- a `container` `depends_on` another container, a `library` it uses, or a
-  store (`database`, `cache`, `message_broker`); a `system`
-  `integrates_with` an outside `system`.
+- an `http_operation`, `rpc_operation` or `async_operation` `reads_from` or
+  `writes_to` the `table`, `collection` or `bucket` it touches;
+- a `queue` or `topic` `executes` the `function` it invokes directly (an SQS
+  event source mapping, an SNS subscription), and a `collection` or `table`
+  `executes` the `function` or `async_operation` its stream or trigger starts
+  (a DynamoDB stream, with `keys.stream` set to `true`); an
+  `async_operation` names what carries its messages in
+  `"async_operation": {"name": "…", "transport": "sqs"}` (`sqs`, `sns`,
+  `eventbridge`, `kinesis`, `kafka`, `dynamodb_stream`, `iot`, `websocket`,
+  `webhook` or `other`);
+- an outside `system` that sends to or consumes from a `topic` or `queue`
+  `publishes` to it (or `writes_to` it, for a queue it enqueues on directly)
+  or `reads_from` it;
+- a `container`, `page` or `function` `depends_on` a `library` it imports,
+  or a `container` on a store (`database`, `cache`, `message_broker`); a
+  `system` `integrates_with` an outside `system`.
 
 Before modeling, run `sdlc workspace definitions` in the home repository:
 it lists the node and relation types the project has declared in its
 `sdlc-definitions/` folder, with each type's id, version and the types it
 connects, and `sdlc workspace --help` shows how an entity file pins one. A
 declared type is the project's own word for a concept or a relationship,
-so where one names exactly what the code shows (a declared `triggers`
-relation from a queue to the function it invokes, say), use it rather than
+so where one names exactly what the code shows (a declared `replicates_to`
+relation from a database to its read replica, say), use it rather than
 a looser built-in path; use a built-in type for everything else. A
 built-in relationship cannot end at a declared node type, so an edge to or
 from one is a declared relation too. When neither fits, draft one
@@ -220,13 +236,13 @@ repository, reviewed with their code. Copy the shape of a listed one
 name>"}` and a file such as:
 
 ```json
-{"schema_version": 1, "kind": "relationship", "id": "<namespace>/triggers",
+{"schema_version": 1, "kind": "relationship", "id": "<namespace>/replicates_to",
  "version": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
- "label": "triggers",
- "summary": "A queue invokes a function with the messages it receives.",
+ "label": "replicates to",
+ "summary": "A database copies its data to a read replica.",
  "dialect": "https://json-schema.org/draft/2020-12/schema",
  "values_schema": {"type": "object", "properties": {}},
- "topology": {"sources": [{"builtin": "queue"}], "targets": [{"builtin": "function"}]}}
+ "topology": {"sources": [{"builtin": "database"}], "targets": [{"builtin": "database"}]}}
 ```
 
 A node definition has `"kind": "node"` and `"topology": {"parents":
@@ -252,8 +268,8 @@ warned definition is still accepted: use it where it is the right concept.
 A refused one (an issue) cannot be used: model with a built-in type or
 leave the entities that need it out, and list them.
 
-When a built-in node type lacks a fact the code shows (which transport an
-`async_operation` uses, say), prefer a built-in field when one fits;
+When a built-in node type lacks a fact the code shows (a `queue`'s
+visibility timeout, say), prefer a built-in field when one fits;
 otherwise declare a fields definition rather than writing the fact into the
 label or description. `sdlc workspace definitions` lists existing ones with
 `k: "fields"` and their node types under `nt`. A draft goes in
@@ -262,13 +278,13 @@ is refused with `domain_definition_misplaced`, and any other folder is not
 read) and is reviewed by the user like any other: until they approve it,
 keep the node and leave out its `content_fields` entry, and list the values
 in your report. It has `"kind": "fields"`, the same common fields, and
-`"node_types": ["async_operation"]` (only the types that need it) in place of
+`"node_types": ["queue"]` (only the types that need it) in place of
 `topology`; `"required": true` makes validate warn about each node of those
 types without the fields (`domain_fields_absent`). A node carries the fields
 in its data, beside its built-in fields:
 
 ```json
-"content_fields": {"<namespace>/messaging": {"definition_hash": "<its version>", "values": {"transport": "sqs"}}}
+"content_fields": {"<namespace>/messaging": {"definition_hash": "<its version>", "values": {"visibility_timeout_seconds": 30}}}
 ```
 
 Run `sdlc workspace validate` before commit. It refuses a node type the
