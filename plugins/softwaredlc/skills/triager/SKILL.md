@@ -62,7 +62,8 @@ step when the round has run long; the next round goes on.
 For each `similar` pair in `issue list`, read both (`issue show <id>`).
 Merge only when they describe the same problem: the same wrong behavior at
 the same place, not two problems in one file. Keep the issue whose fix is
-furthest along (a claimed fix task, then a handoff, then the older one):
+furthest along (one given to the user, then a claimed fix task, then a
+handoff, then the older one):
 
 `issue merge <id> --into <kept> "<why they are the same problem>"`
 
@@ -208,8 +209,9 @@ thread for it, and record it with `--kind reflection`.
 
 - Fixing an issue, taking it, or claiming its `fix-<issue>` task. That is the
   thread the user opens, or one the issue blocks.
-- Resolving, merging away, or rejecting an issue filed by or for the user.
-  The user resolves those by hand.
+- Resolving, merging away, or rejecting an issue filed by or for the user,
+  or one given to the user (`issue show` says "the user's: task …"). The
+  user resolves those by hand.
 - Rejecting a route. `issue reject` is the recipient's.
 - Another thread's task records, holds, and claims (the Backlog steward's
   pool is records, not issues).
