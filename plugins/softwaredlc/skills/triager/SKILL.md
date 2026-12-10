@@ -49,7 +49,8 @@ hour). Every command below is `sdlc-agents issue …` unless it names another.
 - `issue backlog --health`: whether the backlog drains. Note `unowned`,
   `backlog.urgent`, `backlog.oldest_days`, and the last two `weeks`. Compare
   them with your last round's note; this role is measured by the unowned
-  count falling and resolved keeping up with filed.
+  count falling and resolved keeping up with filed. `with_user` counts the
+  issues given to the user: they are not yours to work.
 - `issue backlog`: the unowned backlog, urgent first, then the oldest, each
   with its fix task, where it was seen, and the suggested owner.
 - `issue list`: every open issue, with the ones `similar` to it.
@@ -72,7 +73,8 @@ When you are not sure, leave both. A wrong merge hides a real problem.
 ### 3. Re-check old issues from agents and tools
 
 An issue at least 14 days old whose `reporter` (in `issue show`) is `agent`
-or `tool` may describe something that no longer happens. Check it against
+or `tool`, and that is not the user's (`issue show` does not say "the
+user's: task …"), may describe something that no longer happens. Check it against
 the integration branch now:
 
 - a test anchor: an issue filed for a failing test resolves on its own when
