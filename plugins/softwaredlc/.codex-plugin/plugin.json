@@ -1,6 +1,6 @@
 {
   "name": "softwaredlc",
-  "version": "0.15.6+codex.20261211023702",
+  "version": "0.15.7+codex.20261211223023",
   "description": "(Beta) Build a first SoftwareDLC graph from your code, and inspect and author SoftwareDLC graph proposals in an explicitly bound local AI worktree.",
   "author": {
     "name": "SoftwareDLC"

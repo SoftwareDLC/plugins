@@ -17,17 +17,12 @@ service:
   where you may also comment on the project. Logging a support issue is the
   connector's only write.
 - **Ask about SoftwareDLC.** The `softwaredlc-reference` skill answers
-  questions about SoftwareDLC, how to use it, its architecture and its graph
-  vocabulary, with no sign-in.
+  questions about SoftwareDLC and its graph vocabulary, with no sign-in.
 
-It runs nothing on your computer. To build a graph from your code on your
-own machine, or to work on a repository bound to a SoftwareDLC project,
-install the full `softwaredlc` plugin in Claude Code instead:
-
-```text
-/plugin marketplace add SoftwareDLC/plugins
-/plugin install softwaredlc@softwaredlc
-```
+It runs nothing on your computer. Building a graph from your code on your own
+machine, or working on a repository bound to a SoftwareDLC project, comes with
+the full `softwaredlc` plugin for Claude Code, from the SoftwareDLC/plugins
+marketplace.
 
 ## What the plugin runs, sends and stores
 
