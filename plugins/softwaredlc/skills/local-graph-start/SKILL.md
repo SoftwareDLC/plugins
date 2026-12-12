@@ -149,11 +149,14 @@ it cannot tell a wrong parent of an allowed type:
    system to it (`implements`);
 3. under the context, one node per runnable or store: `container` (services,
    workers, CLIs), `website` or `app` (user interfaces), `database`,
-   `message_broker`, `cache`, `object_store`, and a `library` for each shared
-   package that is not deployed on its own (a workspace package, or an
-   internal module other repositories install). Cite a library's entry
-   source files, not only its manifest (`package.json` and the like), which
-   coverage does not count as code;
+   `message_broker`, `cache`, `object_store`, an `identity_provider` for each
+   service that signs users in and issues their tokens (a Cognito user pool,
+   an Auth0 tenant, an SSO directory), with
+   `"identity_provider": {"provider": "cognito", "kind": "user_pool"}`, and a
+   `library` for each shared package that is not deployed on its own (a
+   workspace package, or an internal module other repositories install).
+   Cite a library's entry source files, not only its manifest
+   (`package.json` and the like), which coverage does not count as code;
 4. under each container (or website or app): `http_operation`,
    `rpc_operation` and `async_operation` nodes for its routes and handlers,
    `function` nodes for entry points and key logic, `job` nodes for scheduled
@@ -211,6 +214,18 @@ first graph mostly needs:
   `"async_operation": {"name": "…", "transport": "sqs"}` (`sqs`, `sns`,
   `eventbridge`, `kinesis`, `kafka`, `dynamodb_stream`, `iot`, `websocket`,
   `webhook` or `other`);
+- a `container`, `workload`, `website`, `app`, `component` or `function`
+  `uses` the `identity_provider` it signs users in with, and the `context`
+  that relies on it `depends_on` it; the `identity_provider` (a Cognito
+  user pool authorizer) or a custom authorizer `function` (a Lambda
+  authorizer, a GraphQL authorize wrapper) `authorizes` each
+  `http_operation`, `rpc_operation` or `async_operation` whose callers it
+  checks, or the `api_gateway` when it guards every route; the
+  `identity_provider` `executes` the `function` its sign-up or sign-in hooks
+  run (Cognito pre-sign-up or post-confirmation Lambda triggers),
+  `depends_on` another `identity_provider` it federates sign-in to (a
+  Cognito user pool that trusts a corporate SAML or OIDC directory), and
+  `implements` the `code` it holds (its pool or tenant configuration);
 - an outside `system` that sends to or consumes from a `topic` or `queue`
   `publishes` to it (or `writes_to` it, for a queue it enqueues on directly)
   or `reads_from` it;

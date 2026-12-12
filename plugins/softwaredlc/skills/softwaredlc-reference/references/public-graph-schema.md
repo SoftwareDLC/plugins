@@ -26,7 +26,7 @@ Each relationship type section lists the source and target node types it allows;
 A local project may declare its own node and relation types in its sdlc-definitions/ folder; before modeling it, run sdlc workspace definitions to list them. Where a declared type names exactly what the code shows, use it rather than a looser built-in path; use a built-in type for everything else; when neither fits, draft a definition for the project's owners to review. Never drop a relationship or record it only in a description because no type fits.
 A local project may also declare fields a built-in node type lacks, such as a queue's visibility timeout, in a fields definition under sdlc-definitions/fields/; a node of a type the definition lists carries them in its data under content_fields, keyed by the definition id, as the definition_hash it pins and its values. Prefer a built-in field when one fits, and declare fields rather than writing such a fact into a label or description. A graph holding declared fields needs sdlc 0.211.0 or newer, and hosted graphs cannot hold declared fields yet. A definition file copied unchanged from another project is the same version only where that project declares the same namespace.
 Model a serverless cloud backend with these shapes: a queue, topic, table, or collection whose events start a function executes that function (or an async_operation), as an SQS event source mapping, an SNS subscription, or a DynamoDB stream starts a Lambda; an outside system that sends messages to a topic or queue of the modeled system publishes to or writes_to it, and one that consumes them reads_from it, as a partner sending to an SNS topic or reading an SQS queue; an http_operation, rpc_operation, or async_operation reads_from or writes_to the table, collection, or bucket it touches, as an API Gateway route or AppSync resolver reads a DynamoDB table or writes an S3 bucket; a page depends_on a shared library; a DynamoDB, MongoDB, Firestore, or Cosmos DB table is a collection, with its partition key, sort key, secondary indexes, and stream recorded under data.collection.keys; and an async_operation names its message transport (sqs, sns, eventbridge, kinesis, kafka, dynamodb_stream, iot, websocket, webhook, or other) in data.async_operation.transport.
-Some vocabulary is gated: a graph using it needs a publisher that admits the capability. The cloud backend shapes need relationship.event_triggers (for a collection stream), relationship.resource_triggers, relationship.system_messaging, relationship.operation_resources, relationship.page_library, data.collection.keys, and data.async_operation.transport.
+Some vocabulary is gated: a graph using it needs a publisher that admits the capability. The cloud backend shapes need relationship.event_triggers (for a collection stream), relationship.resource_triggers, relationship.system_messaging, relationship.operation_resources, relationship.page_library, data.collection.keys, and data.async_operation.transport; an identity_provider node needs node_type.identity_provider, and an authorizes edge needs relationship.authorizes.
 Treat the canonical graph examples as conceptual guidance, not writable payload schemas; the minimal data blocks in node type sections are valid data.
 
 ## Canonical examples
@@ -73,6 +73,7 @@ cache: A logical cache boundary for transient, derived, or edge-cached data.
 website: A public or internal web user-interface surface.
 app: An installed mobile or desktop client that is not served as a website, with its platform, framework, and distribution.
 library: A reusable code package other code depends on and that is not deployed on its own, first-party or from a registry in any ecosystem, with its optional package name, ecosystem, version, and license. A library, component or function that calls a container whose operations are not modeled uses that container; once they are, the component or function inside the library uses each operation instead, since a library has no edge to an operation.
+identity_provider: A service that holds user identities and signs people or machines in, such as a Cognito user pool, an Auth0 tenant, or a single sign-on directory, with optional provider and kind as free text. The code that calls it uses it; it authorizes the operations whose tokens it checks, or the api_gateway guarding every route; it executes the functions its sign-up and sign-in hooks run; it depends_on another identity_provider it federates sign-in to, such as a corporate SAML directory.
 api_gateway: An API ingress boundary in front of downstream services or containers.
 table: A relational table inside a logical database boundary. A DynamoDB, MongoDB, Firestore or Cosmos DB table is a collection.
 collection: A NoSQL key-value or document collection inside a database boundary, such as a DynamoDB table, a MongoDB or Firestore collection, or a Cosmos DB container.
@@ -308,6 +309,16 @@ Allowed parent types: context (or none, at the top level)
 Required fields under data: none
 Optional fields under data: library.package_name (string); library.ecosystem (string); library.version (string); library.license (string)
 
+## Node type: identity_provider
+
+Section ID: `schema.node-types.identity_provider` (node_type)
+
+A service that holds user identities and signs people or machines in, such as a Cognito user pool, an Auth0 tenant, or a single sign-on directory, with optional provider and kind as free text. The code that calls it uses it; it authorizes the operations whose tokens it checks, or the api_gateway guarding every route; it executes the functions its sign-up and sign-in hooks run; it depends_on another identity_provider it federates sign-in to, such as a corporate SAML directory.
+
+Allowed parent types: context (or none, at the top level)
+Required fields under data: none
+Optional fields under data: identity_provider.provider (string); identity_provider.kind (string)
+
 ## Node type: api_gateway
 
 Section ID: `schema.node-types.api_gateway` (node_type)
@@ -498,7 +509,7 @@ Section ID: `schema.node-types.code` (node_type)
 
 A concrete source artifact such as a file, module, or snippet linked to a modeled concept.
 
-Allowed parent types: function, container, database, table, schema, component, page, http_operation, async_operation, rpc_operation, job, ui_component_definition, ui_frame, library (or none, at the top level)
+Allowed parent types: function, container, database, table, schema, component, page, http_operation, async_operation, rpc_operation, job, ui_component_definition, ui_frame, library, identity_provider (or none, at the top level)
 Required fields under data: none
 Optional fields under data: code.path (string); code.symbol (string); code.language (string); code.artifact_kind (string); code.start_line (number); code.end_line (number)
 Optional values: code.artifact_kind (one of: file, module, function, class, test, config, migration, script, snippet)
@@ -609,6 +620,7 @@ available_on: The source story must be doable on the target surface (a website, 
 instantiates: A post staffs the target job_function in its team; a post has exactly one.
 fills: Holders of the source job_function perform the target workflow slot.
 grants: The source job_function or access_policy confers the target access_role. A grant from a job_function names its scope (team, team_subtree, org, or none); an access_policy has exactly one grant, with no scope.
+authorizes: The source identity provider, or a custom authorizer, checks who is calling before the target runs: one route, or every route of a gateway, as a Cognito user pool or a Lambda authorizer guards a route.
 
 ## Relationship type: interacts
 
@@ -647,7 +659,7 @@ Allowed node pairs (source -> targets):
 - system -> system
 - goal -> system, goal, story, start
 - story -> system, story
-- context -> context, container, workload, database, object_store, message_broker, cache, website, app, library, api_gateway
+- context -> context, container, workload, database, object_store, message_broker, cache, website, app, library, identity_provider, api_gateway
 - container -> container, workload, database, object_store, message_broker, cache, website, app, library, api_gateway
 - workload -> container, workload, database, object_store, message_broker, cache, library, api_gateway
 - database -> database
@@ -657,6 +669,7 @@ Allowed node pairs (source -> targets):
 - website -> container, workload, website, library, api_gateway
 - app -> system, workload, website, app, library, api_gateway
 - library -> library
+- identity_provider -> identity_provider
 - api_gateway -> container, workload, database, object_store, message_broker, cache, library, api_gateway
 - table -> table, function
 - collection -> collection, function
@@ -682,16 +695,16 @@ Section ID: `schema.relationship-types.uses` (relationship_type)
 The source consumes the target capability without claiming ownership or equivalence.
 
 Allowed node pairs (source -> targets):
-- container -> message_broker, api_gateway
-- workload -> container, message_broker, api_gateway
-- website -> container, api_gateway
-- app -> api_gateway
+- container -> message_broker, api_gateway, identity_provider
+- workload -> container, message_broker, api_gateway, identity_provider
+- website -> container, api_gateway, identity_provider
+- app -> api_gateway, identity_provider
 - api_gateway -> container, message_broker
-- component -> api_gateway, bucket, topic, queue, component, function, http_operation, async_operation, rpc_operation, container, ui_component_definition
+- component -> api_gateway, bucket, topic, queue, component, function, http_operation, async_operation, rpc_operation, container, ui_component_definition, identity_provider
 - page -> api_gateway, component, function, http_operation, async_operation, rpc_operation
 - ui_component_definition -> ui_component_definition, function, http_operation, async_operation, rpc_operation, component
 - ui_frame -> api_gateway, ui_component_definition, function, http_operation, async_operation, rpc_operation
-- function -> system, message_broker, topic, queue, component, function, http_operation, async_operation, rpc_operation, container
+- function -> system, message_broker, topic, queue, component, function, http_operation, async_operation, rpc_operation, container, identity_provider
 - http_operation -> api_gateway, function
 - async_operation -> workload, message_broker, topic, queue, function
 - rpc_operation -> api_gateway, function
@@ -836,6 +849,7 @@ Allowed node pairs (source -> targets):
 - rpc_operation -> function
 - job -> function, http_operation, async_operation, rpc_operation
 - code -> code
+- identity_provider -> function
 
 ## Relationship type: implements
 
@@ -872,6 +886,7 @@ Allowed node pairs (source -> targets):
 - async_operation -> function, code
 - rpc_operation -> function, code
 - job -> code
+- identity_provider -> code
 
 ## Relationship type: publishes
 
@@ -965,6 +980,16 @@ The source job_function or access_policy confers the target access_role. A grant
 Allowed node pairs (source -> targets):
 - job_function -> access_role
 - access_policy -> access_role
+
+## Relationship type: authorizes
+
+Section ID: `schema.relationship-types.authorizes` (relationship_type)
+
+The source identity provider, or a custom authorizer, checks who is calling before the target runs: one route, or every route of a gateway, as a Cognito user pool or a Lambda authorizer guards a route.
+
+Allowed node pairs (source -> targets):
+- function -> http_operation, rpc_operation, async_operation, api_gateway
+- identity_provider -> http_operation, rpc_operation, async_operation, api_gateway
 
 ## All relationship distinctions
 

@@ -17,7 +17,9 @@ service:
   where you may also comment on the project. Logging a support issue is the
   connector's only write.
 - **Ask about SoftwareDLC.** The `softwaredlc-reference` skill answers
-  questions about SoftwareDLC and its graph vocabulary, with no sign-in.
+  questions about what SoftwareDLC is, how it works and its change lifecycle,
+  with no sign-in. Its graph vocabulary comes from the connector once you sign
+  in.
 
 It runs nothing on your computer. Building a graph from your code on your own
 machine, or working on a repository bound to a SoftwareDLC project, comes with
