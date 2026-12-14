@@ -23,12 +23,8 @@ These tools come from the hosted connector (`softwaredlc-hosted`, or the
 `softwaredlc` connector in claude.ai). If they are missing, say so plainly and
 stop:
 
-- Claude Code: the `softwaredlc-hosted` connector is off or not signed in;
-  the user enables it and signs in with `/mcp`. It connects to
-  `https://www.softwaredlc.com`.
-- Codex: the plugin declares no hosted server; the user connects the
-  SoftwareDLC app, or adds `https://www.softwaredlc.com/api/mcp?auth=required`
-  as an HTTP MCP server.
+- The connector is off or not signed in: the user turns it on and signs in
+  to SoftwareDLC where their Claude app manages connectors and MCP servers.
 
 ## Choose the project
 
