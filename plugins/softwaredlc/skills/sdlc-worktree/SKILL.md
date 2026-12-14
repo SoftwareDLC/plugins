@@ -74,19 +74,20 @@ composing the answer.
 Use `search_sdlc_reference` and `fetch_sdlc_reference` when the user asks what
 SoftwareDLC is, how it adds value, how to think in its connected-system model,
 how its lifecycle works, which authority boundaries it uses, or what its public
-graph schema vocabulary means. These tools are anonymous and project
-independent, but they come only from the hosted SoftwareDLC catalog (the
-ChatGPT app); the local `sdlc-worktree` server does not provide them. When they
-are unavailable, as in a local-only Claude Code or Codex installation, use the
-bundled `softwaredlc-reference` skill, which carries the same curated corpus,
-and never invent reference section IDs. When
-using the hosted ChatGPT catalog, fetch `chatgpt-plugin-agent-guide` when the
-hosted operating model is not already established. That guide assumes MCP tool
-discovery, no repository filesystem or direct npm imports, optional mounted
-browser computation, and an explicit ChatGPT Project binding before project
-data. The local worktree workflow below is a separate repository-capable mode;
-do not project its shell, sidecar, filesystem, or direct-library capabilities
-onto hosted ChatGPT.
+graph schema vocabulary means. These tools are project independent, but they
+come only from the hosted SoftwareDLC connector (`softwaredlc-hosted`), which
+answers only once the user signs in to it;
+the local `sdlc-worktree` server does not provide them.
+When they are unavailable, as in a local-only Claude Code or Codex installation,
+use the bundled `softwaredlc-reference` skill, which carries the same curated
+corpus, and never invent reference section IDs. When
+using the hosted connector, fetch `chatgpt-plugin-agent-guide`, the hosted
+connector's operating guide, when the hosted operating model is not already
+established. That guide assumes MCP tool discovery, no repository filesystem or
+direct npm imports, a SoftwareDLC sign-in before project data, and a branch the
+user chooses. The local worktree workflow below is a
+separate repository-capable mode; do not project its shell, sidecar,
+filesystem, or direct-library capabilities onto the hosted connector.
 `search_sdlc_reference` is deterministic curated lexical/concept lookup—not an
 LLM, embedding, vector, external-search, or answer-generation service. Treat its
 results as candidate source selectors; a miss is not proof that a concept is
@@ -101,52 +102,33 @@ question.
 The public reference plane contains curated product knowledge only. It cannot
 answer questions about a user's organizations, projects, branches, worktrees,
 graphs, proposals, commits, pull requests, or permissions. Those questions
-must use the exact authenticated and bound workflow below.
+must use the signed-in hosted workflow or the local bound workflow below.
 
-## Resolve a hosted project binding
+## Read a hosted project
 
-When the available SoftwareDLC catalog is hosted and the request concerns
-project-specific data or proposal work (skip this section when only the local
+When the hosted `softwaredlc-hosted` connector is available and the request
+concerns a hosted project's data (skip this section when only the local
 `sdlc-worktree` server is available):
 
-1. Read exactly one binding Project Source from the current ChatGPT project.
-   Prefer the canonical `softwaredlc.project.json` name. When ChatGPT has added
-   a numeric upload-collision suffix, accept one unambiguous
-   `softwaredlc.project(N).json` source only when the canonical name is absent.
-   If the source is missing, duplicated, malformed, or unavailable, stop and
-   ask the user to repair it. Never infer, merge, or repair binding fields from
-   conversation history.
-2. Pass the complete parsed JSON object unchanged as the `binding` argument to
-   `resolve`. Do not turn `remote_id` into a URL or supply any endpoint from the
-   project source.
-3. Require successful live resolution before `search` or `fetch`. Confirm that
-   the returned canonical worktree, repository, and branch match any supplied
-   stable assertions. Report the source-ref assertion status without treating
-   it as identity; `unavailable` means the hosted authority lacks independent
-   Git-ref metadata and must not be reported as drift or a match.
-4. Treat the returned revision, roots, lifecycle, capabilities, and assertion
-   status as authoritative for that invocation. The Project Source is only a
-   stable non-secret binding input.
-5. Use `search` and `fetch` only for the accepted branch pinned to that same
-   connection. Treat the discovered catalog and live `resolve` capabilities as
-   authoritative; never assume that a hosted client has graph, worktree, or
-   branch write access. (The default catalog's one write is the Maintain
-   `create_support_issue`; see the `support-issues` skill.)
-6. When the catalog has no graph writes, stop after `resolve`/`search`/`fetch`. When
-   the operator-selected `proposal_write` catalog is present, bind or create
-   only through the exact first-party SoftwareDLC confirmation URL and a fresh
-   opaque grant deliberately returned by the user. Never generate, infer,
-   reuse, persist, or expose a confirmation grant.
-7. Save only a validated proposal patch against the complete exact base and
-   binding returned by live context. Use a unique idempotency key, handle a
-   revision conflict by refreshing and recomputing semantic intent, and retry a
-   pending transaction only through its durable receipt/status contract.
-   Hosted writes may change only the isolated AI worktree. They never authorize
-   branch working-data changes, commits, apply, merge, pull requests, reset,
-   deletion, generic URLs, or proxy access.
+1. The connection belongs to the signed-in user, not to one branch. Call
+   `list_targets` for the organizations and projects the user may read, then
+   `list_targets` with a `project_id` for that project's branches. Let the user
+   choose the branch; never pick it for them.
+2. When the user gives the project's `softwaredlc.project.json`, pass the
+   complete parsed JSON object unchanged as the `binding` argument of `resolve`
+   instead, and read the branch it names. Never infer, merge, or repair binding
+   fields from conversation history, and never turn `remote_id` into a URL.
+3. Pass the chosen `branch_id` to `search_branch` on every call, then `fetch`
+   the documents you need. Say which branch your answers come from whenever it
+   changes, and switch when the user names another.
+4. Treat the discovered tools as authoritative; never assume that the hosted
+   connector has graph, worktree, or branch write access. Its one write is the
+   Maintain `create_support_issue` (see the `support-issues` skill). Graph
+   changes happen in the SoftwareDLC app or through the local bound workflow
+   below.
 
-Repeat resolution in every new project chat because the hosted MCP transport is
-stateless. Never rely on a previous chat's resolution result as authorization.
+The hosted MCP transport is stateless: choose the branch again in every new
+chat, and never rely on a previous chat's result as authorization.
 
 ## Establish the binding
 

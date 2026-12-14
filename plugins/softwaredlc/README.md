@@ -26,7 +26,11 @@ that links the two. This plugin brings that graph into Claude Code:
   server let Claude inspect, edit, validate and compare the SDLC graph of a
   repository you have bound to a SoftwareDLC project, in an isolated AI
   worktree. Branch changes, commits, applying and merging stay in the
-  SoftwareDLC app.
+  SoftwareDLC app. A hosted project needs a SoftwareDLC account on the paid
+  Platform plan ([pricing](https://www.softwaredlc.com/pricing)); a graph you
+  started locally is sent to one with `sdlc remote`, as the
+  [`@software-dlc/cli` README](https://www.npmjs.com/package/@software-dlc/cli#connect-a-local-graph-to-a-hosted-project)
+  explains.
 - **Read your SoftwareDLC projects.** The `softwaredlc-hosted` connector lists
   the organizations, projects and branches you can read and searches their
   graphs. Its one write is logging a support issue.
