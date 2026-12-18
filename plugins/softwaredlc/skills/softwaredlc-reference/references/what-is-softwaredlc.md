@@ -11,13 +11,22 @@ Section ID: `system-purpose` (overview)
 
 SoftwareDLC keeps product intent, system design, implementation structure, and change history connected.
 Durable relationships live in one system graph and are projected into focused views for different roles.
+Teams use it the way they work: people can do the work themselves, or direct AI agents that do most of it.
+
+## Ready for an agentic lifecycle
+
+Section ID: `agentic-lifecycle` (overview)
+
+We expect AI agents to do more and more of the software lifecycle, and SoftwareDLC is built for that. It supports an Agentic Software Development Lifecycle (A-SDLC): agents carry out most of the work in every phase, and people select the work and approve what reaches production.
+Agents read the same graph people do. In the hosted app their changes arrive as a proposal on a branch that people review and accept; on your machine you review an agent's graph edits with sdlc workspace diff.
+SoftwareDLC's coordination engine, the @software-dlc/agents package (sdlc-agents), runs on your own machine and automates the core of an agentic development lifecycle (ADLC): it tracks what each agent is doing, keeps two agents from changing the same files, and lands their work one change at a time through a checked queue.
 
 ## Product value
 
 Section ID: `product-value` (principles)
 
 Continuity preserves why a capability exists, who it serves, how it is implemented, what changed, and what evidence supports acceptance.
-AI collaborators use the same explicit model as people rather than inventing a separate private representation.
+AI agents use the same explicit model as people rather than inventing a separate private representation.
 The graph may begin sparse and become richer as durable claims emerge through every phase: plan, design, implement, test, release, and maintain.
 
 ## Release status: Beta
