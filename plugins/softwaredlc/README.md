@@ -5,7 +5,10 @@ change between versions.
 
 SoftwareDLC keeps a graph of your software: the products, features and user
 stories it serves, the components and code that build them, and the evidence
-that links the two. This plugin brings that graph into Claude Code:
+that links the two. People and AI agents work from the same graph, so it fits
+however your team works, including an agentic SDLC (A-SDLC), where agents do
+most of the work and people direct and approve it. This plugin brings that
+graph into Claude Code:
 
 - **Start a graph from your code.** The `local-graph-start` skill has Claude
   build a first graph from repositories you already have, on your machine,

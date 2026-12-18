@@ -5,8 +5,10 @@ change between versions.
 
 SoftwareDLC keeps a graph of your software: the products, features and user
 stories it serves, the components and code that build them, and the evidence
-that links the two. This plugin connects Claude to the hosted SoftwareDLC
-service:
+that links the two. People and AI agents work from the same graph, so it fits
+however your team works, including an agentic SDLC (A-SDLC), where agents do
+most of the work and people direct and approve it. This plugin connects Claude
+to the hosted SoftwareDLC service so it can read that graph:
 
 - **Read your SoftwareDLC projects.** The `softwaredlc-hosted` skill and
   connector list the organizations, projects and branches you can read, and
