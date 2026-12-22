@@ -125,6 +125,13 @@ With the engine installed, also read its records: `sdlc-agents status show`,
 recorded). These count agent work the Git history does not show: waits on
 the user, refused landings, and holds.
 
+When `sdlc-agents status --help` lists `autonomy`, also run
+`sdlc-agents status autonomy --days <the period>` for the waits on the user:
+how many per phase and kind, how long, and how each ended. Its hours are time
+waited, not time lost, because a thread can do other work while a hold is
+open, so never report them as a gap's cost in minutes by themselves. Read its
+open waits by age, and name the gaps it lists in its own records.
+
 Compare with the last report and keep only what changed. A gap is worth
 reporting when it costs time again and again; estimate that cost in minutes
 from the measurements (for example 40 merged pull requests that each waited
