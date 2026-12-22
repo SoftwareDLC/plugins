@@ -27,7 +27,7 @@ Section ID: `product-value` (principles)
 
 Continuity preserves why a capability exists, who it serves, how it is implemented, what changed, and what evidence supports acceptance.
 AI agents use the same explicit model as people rather than inventing a separate private representation.
-The graph may begin sparse and become richer as durable claims emerge through every phase: plan, design, implement, test, release, and maintain.
+The graph may begin sparse and become richer as durable claims emerge through every phase: plan, design, implement, test, release, and maintain (see The software lifecycle, /docs/software-lifecycle).
 
 ## Release status: Beta
 
