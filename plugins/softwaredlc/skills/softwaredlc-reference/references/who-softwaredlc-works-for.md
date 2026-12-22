@@ -52,7 +52,7 @@ Posts, job functions and holders describe who does what. They grant no access: a
 
 Section ID: `roles` (definitions)
 
-A project’s workflow names the roles its work needs. The Solo with agents starter, which sdlc-agents setup writes to sdlc-coordination/workflow.json, has eight roles. They work through the software lifecycle (/docs/software-lifecycle).
+A project’s workflow names the roles its work needs. The Solo with agents starter, which sdlc-agents setup writes to sdlc-coordination/workflow.json, has eight roles. They work through the software lifecycle (/docs/software-lifecycle), and Who does what (/docs/who-does-what) pairs them with its steps.
 Planner: plans, scope, and the plan Document.
 Designer: UI and system design, design review.
 Implementer: code that realizes an approved plan and design.

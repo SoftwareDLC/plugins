@@ -1,6 +1,6 @@
 ---
 name: softwaredlc-reference
-description: Answer public questions about what SoftwareDLC is, the value it provides, how to use it (hosted app, sdlc command line, AI agents), its architecture as C4 diagrams, who it works for (the people and AI agents on a team, its organization model of teams, job functions and posts, and its workflow roles), the software lifecycle (its six phases, their steps and gates), its connected-system mental model, its lifecycle and change workflow, its knowledge and authority boundaries, or its public graph schema vocabulary (entity kinds, node types, relationship types). Needs no login, project, or binding.
+description: Answer public questions about what SoftwareDLC is, the value it provides, how to use it (hosted app, sdlc command line, AI agents), its architecture as C4 diagrams, who it works for (the people and AI agents on a team, its organization model of teams, job functions and posts, and its workflow roles), the software lifecycle (its six phases, their steps and gates), who does what in each phase, its connected-system mental model, its lifecycle and change workflow, its knowledge and authority boundaries, or its public graph schema vocabulary (entity kinds, node types, relationship types). Needs no login, project, or binding.
 ---
 
 # SoftwareDLC Reference
