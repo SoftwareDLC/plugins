@@ -224,7 +224,8 @@ session, or whose session is idle past the prompt cache's lifetime, goes
 behind every live waiting entry when a live one waits behind it. A busy
 session, a session idle since before a machine sleep in the hour after the
 machine woke, a held, managed or batched entry, and another provider's thread
-stay where they are.
+stay where they are. So does an idle session whose own `promote wait` for the
+stage runs, or ended by itself in the last five minutes: that wait wakes it.
 
 1. When `--serve` ends with `moved_back`, send each `wake` it returns with
    your provider's messaging tool (SendMessage in Claude Code): those entries
@@ -235,10 +236,14 @@ stay where they are.
    moved_back why>"`.
 3. Start `--serve` again.
 
-By hand, when no serve runs, move it yourself without asking the user:
-`sdlc-agents promote reorder main --back "<absent thread>" "<absent thread>'s thread is not running (idle <h> h)"`,
-then send the wakes for the threads it names in `next_threads`. Check a
-session with `sdlc-agents sessions list` (gone, or `idle_hours` 1 or more).
+By hand, when no serve runs, move it yourself without asking the user. Move only
+a thread that `sdlc-agents stuck --tier auto --limit 1000` names under
+`queue_absent_ahead`: it judges as the serve does, so it leaves out a thread
+whose `promote wait` will wake it. The shorter default list can cut that item
+off. Then run
+`sdlc-agents promote reorder main --back "<absent thread>" "<absent thread>'s thread is not running (<why>)"`
+with the reason `stuck` gives, and send the wakes for the threads it names in
+`next_threads`.
 
 The absent entry stays behind the live ones until its thread runs again: its
 own `promote wait`, or a renewal that sees it running, puts it back. Do not

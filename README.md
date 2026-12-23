@@ -4,7 +4,7 @@ SoftwareDLC's Claude Code plugins.
 
 | Plugin | Version | What it does |
 | --- | --- | --- |
-| [softwaredlc](plugins/softwaredlc) | 0.15.22 | (Beta) Build a first SoftwareDLC graph from your code, and let your coding agent inspect and author SoftwareDLC graph proposals in an explicitly bound local AI worktree, for people to review and apply. |
+| [softwaredlc](plugins/softwaredlc) | 0.15.23 | (Beta) Build a first SoftwareDLC graph from your code, and let your coding agent inspect and author SoftwareDLC graph proposals in an explicitly bound local AI worktree, for people to review and apply. |
 
 Install from this marketplace:
 
