@@ -1,6 +1,6 @@
 {
   "name": "softwaredlc-connector",
-  "version": "0.15.20",
+  "version": "0.15.21",
   "description": "(Beta) SoftwareDLC reference knowledge, read access to your SoftwareDLC projects and SDLC graphs, and Maintain support issues (list, read, and log) through the hosted SoftwareDLC connector.",
   "author": {
     "name": "SoftwareDLC",
@@ -27,7 +27,7 @@
       "url": "https://www.softwaredlc.com/api/mcp",
       "headers": {
         "SDLC-Sign-In": "required",
-        "SDLC-Client": "claude-plugin/0.15.20",
+        "SDLC-Client": "claude-plugin/0.15.21",
         "SDLC-API-Version": "2026-10-15"
       }
     }

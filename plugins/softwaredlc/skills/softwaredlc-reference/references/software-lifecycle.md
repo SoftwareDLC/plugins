@@ -37,7 +37,7 @@ Section ID: `one-change` (workflow)
 The graph is the plan each change is checked against. Before and after the code, a change goes through these steps, each recorded as the work moves.
 Plan it in the graph: the change's stories, their acceptance criteria, and the screens and code it will change are written into a plan in the project's graph, committed, and checked against the other open plans. A project can have the coordination engine refuse code that has no committed plan.
 Review the design: before code is written, the planned screens are reviewed against your design system, and the architecture and data against your technical design.
-Build within the claim: a task first claims the files it will change, which tells other agents not to change them. The code then changes only those files, on its own branch.
+Build within the claim: a task first claims the files it will change, which tells other agents who is working on them. Your team can have a claim keep other agents out of a file. The code then changes only those files, on its own branch.
 Check it against the plan: the built screens are compared with their designs, each acceptance criterion is marked met with the test or file that shows it, and the code is compared with the plan in the graph, so anything missed, built differently or built without a plan is reported. The SoftwareDLC plugin's evaluate-change skill runs these reviews with reviewer agents and records their verified findings.
 Try it: a change people can see is used in the running app before it lands.
 Land it: the change lands through the promotion queue, a line in which changes land one at a time, and problems found in use come back as issues in Maintain.
@@ -64,7 +64,7 @@ Gate: design, the approval to start code on a committed design.
 Section ID: `implement` (workflow)
 
 Turn the plan and design into code. Lead: Implementer.
-Tasks: the work is split into tasks, each with an owner, an estimate and the files it will change. Claiming those files first tells other agents not to change them at the same time.
+Tasks: the work is split into tasks, each with an owner, an estimate and the files it will change. Claiming those files first tells other agents who is working on them. By default two tasks may change the same file, as long as the changes merge; your team can make a claim keep others out.
 A change is usually made on its own Git branch, in its own worktree (a separate checkout of the repository beside the main one), so agents working at once do not disturb each other. When it changes the model, a graph proposal records what it changes (see Lifecycle and change workflow, /docs/lifecycle-and-change-workflow).
 Holds: work that waits says what it waits on, such as another piece of work, a person's answer or an outside condition, so nothing waits silently. sdlc-agents status show --all lists every open hold.
 Gate: overlap, the approval to go ahead when another open plan touches the same parts of the model but merges cleanly.

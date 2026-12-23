@@ -19,7 +19,7 @@ Section ID: `agentic-lifecycle` (overview)
 
 We expect AI agents to do more and more of the software lifecycle, and SoftwareDLC is built for that. It supports an Agentic Software Development Lifecycle (A-SDLC): agents carry out most of the work in every phase, and people direct the work and approve what reaches production.
 Agents read the same graph people do. In the hosted app their changes arrive as a proposal on a branch that people review and accept; on your machine you review an agent's graph edits with sdlc workspace diff.
-SoftwareDLC's coordination engine, the @software-dlc/agents package (sdlc-agents), runs on your own machine and automates the core of an agentic development lifecycle (ADLC): it tracks what each agent is doing, keeps two agents from changing the same files, and lands their work one change at a time through a checked queue.
+SoftwareDLC's coordination engine, the @software-dlc/agents package (sdlc-agents), runs on your own machine and automates the core of an agentic development lifecycle (ADLC): it tracks what each agent is doing, tells an agent when another is changing the same files, and lands their work one change at a time through a checked queue.
 
 ## Product value
 
