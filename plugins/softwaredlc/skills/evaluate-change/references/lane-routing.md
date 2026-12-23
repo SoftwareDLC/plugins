@@ -24,7 +24,7 @@ its producer again.
 | Customer workshop or customer design walkthrough phase step                          | `customer_world_curator` (organization and its roles)       | `customer_advocate`, one per role |
 | Plan conformance phase step, once implementation is done                             | Shared role `plan_conformance_reviewer`                     | —                                 |
 | Change review phase step; any commit range before it lands, its default first lane   | Shared role `change_reviewer`, by depth (below)             | `finding_verifier`                |
-| Public copy: marketing pages, pricing, READMEs, listings, or release notes           | Shared role `public_claims_reviewer`, surfaces in prompt    | `finding_verifier`                |
+| Public copy: any part of the workflow's `public-site` record, or release notes       | Shared role `public_claims_reviewer`, surfaces in prompt    | `finding_verifier`                |
 | Legal text, licences, notices, or code that handles personal data or payment         | Shared role `legal_flagger`, surfaces in prompt             | `finding_verifier`                |
 | Material, disputed, security, or blocking candidate finding                          | Originating producer/runner evidence                        | `finding_verifier`                |
 
@@ -78,8 +78,9 @@ Do not run every role on every change. Run maintainability, architecture,
 product, and product learning by scope or cadence. Run the design-system
 family for UI-styling checkpoints and the UX family for changed journeys or by
 cadence; `ux_reviewer` needs the same isolated environment as
-`customer_simulator`. Run `public_claims_reviewer` when a change touches public
-copy and `legal_flagger` when it touches legal text, licences, or how personal
+`customer_simulator`. Run `public_claims_reviewer` when a change touches any
+part of the workflow's `public-site` record (pages, READMEs, listings, public
+docs, plugin skills, installed rules) and `legal_flagger` when it touches legal text, licences, or how personal
 data or payment is handled, and both before a public release; neither writes or
 approves text, and a human lawyer decides legal questions. Use a stronger
 model for a lane only when hidden coupling, trust boundaries, or difficult

@@ -139,7 +139,7 @@ landed in a batch now". Then:
      defects, or a testing step the branch requires, such as plan conformance
      or the acceptance check, that no done review covers), and `why` holds the
      end of a failing check's output, the review's run ID, or the missing
-     step. Its thread was told what to fix, with the `status step` command for
+     step. Its thread was told what to fix, with the command that records
      a missing step. Do not fix it yourself, and do not record its step.
    - `released`: the member is back to self-service in its place (migrations,
      a merge commit, no declared check, no branch). Its thread lands it.
