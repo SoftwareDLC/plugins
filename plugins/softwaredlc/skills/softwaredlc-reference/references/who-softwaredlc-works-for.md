@@ -10,7 +10,7 @@ The people on a software team and the AI agents beside them: who takes part, how
 Section ID: `who-takes-part` (overview)
 
 SoftwareDLC is built for software teams of people and the AI agents that work beside them, from one founder with a few agents to an organization of many teams.
-People decide, and agents can carry out most of the work. Agents can plan, design, build, test, review and release; people select the work and approve what reaches production.
+People decide, and agents can carry out most of the work. Agents can plan, design, build, test, review and release; people direct the work and approve what reaches production.
 Each participant has a place in the organization. In the hosted app people hold its posts; on your own machine agents can hold posts too. The workflow decides which decisions need a person.
 This page names the participants, how an organization is modeled, how the workflow roles are filled, and what stays with people.
 
@@ -21,7 +21,7 @@ Section ID: `people` (definitions)
 The founder or buyer starts the organization and becomes its owner. Hosted projects need the organization’s Platform subscription (/pricing), and an owner or admin settles its billing.
 Owners and admins run the organization: they invite people, grant each person organization and project permissions (none, read, comment, write, manage or admin), give teams access to projects, and keep the Org chart. A seat alone grants no access.
 Members plan, design, build, test and review. With write access to a project they change its graph on a branch, open pull requests, and review and approve each other’s pull requests.
-Approvers make the decisions that stay with people: which work starts, whether an agent’s proposal is accepted, and whether a change is committed and reaches production.
+Approvers make the decisions that stay with people: which plan goes ahead when several compete, whether an agent’s proposal is accepted, and whether a change is committed and reaches production.
 Support staff log the reports of the people who use your software as support issues of a project, and can list, read and log them from their AI agent through the hosted connector. Support issues are part of SoftwareDLC Maintain, which is not yet turned on for every organization.
 The customers of the software you build do not sign in to SoftwareDLC. The products, features and stories in your graph describe what they need, and your support staff bring in what they report.
 
@@ -70,7 +70,7 @@ In the hosted app, an org owner or admin adds the workflow’s slots, such as Im
 
 Section ID: `stays-with-people` (boundaries)
 
-Selecting the work: a person decides which work starts.
+Selecting a plan: when several plans compete, a person decides which goes ahead.
 Accepting proposals: the built-in AI assistant and the sdlc-worktree skill hand their graph changes over as a proposal, and a person accepts or applies it.
 Committing and merging: in the hosted app people commit, approve and merge, and a project’s branch rules set how many approvals a merge needs. Where the organization’s owner allows API branch writes, a tool using a person’s own API key may also save to a branch, apply a proposal, commit, approve and merge, and each counts as that person’s.
 Production: a person approves what reaches production.

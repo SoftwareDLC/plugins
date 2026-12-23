@@ -119,8 +119,8 @@ sdlc-agents setup         # in the repository
 confirm. It then writes the engine's settings
 (`sdlc-coordination/project.json`), a starter workflow your agents follow
 and you can change (`sdlc-coordination/workflow.json`: agents plan, build,
-test and land; you approve the work, the commit and production), a managed
-SoftwareDLC rules section in
+test and land; you select between competing plans and approve accepting a
+proposal, the commit and production), a managed SoftwareDLC rules section in
 the repository's `AGENTS.md` (with an `@AGENTS.md` line in `CLAUDE.md`),
 your agent providers' repository hooks and a Git pre-push guard, permission
 rules for your agents (in `.claude/settings.json` and
