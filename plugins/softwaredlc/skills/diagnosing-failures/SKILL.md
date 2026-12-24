@@ -65,8 +65,8 @@ decision rather than a line. Then:
    - a design or product question for the user: ask with your question tool
      and open `sdlc-agents status needs-user --because question "<question>"`;
    - code another thread owns: hand it over with `sdlc-agents handoffs send`;
-   - a wait for more data: `sdlc-agents status results "<question>" --then
-"<next step>"`;
+   - a wait for more data: `sdlc-agents status results "<question>" --days 7
+     --then "<next step>"`;
    - nobody owns it and you will not fix it: `sdlc-agents issue file` with the
      evidence.
 3. Revert speculative edits, so the branch holds only proven changes.

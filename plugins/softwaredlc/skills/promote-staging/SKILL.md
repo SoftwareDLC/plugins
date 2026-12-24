@@ -30,6 +30,12 @@ project declares no staging environment, say that staging is not set up for
 this project, log it as a `stop` the same way (`"what": "no staging
 environment declared"`), and stop. Held turns need no `deploy` settings.
 
+When the project's workflow says `promotion_record: pull_requests`
+(`sdlc-coordination/workflow.json`, the home repository's in a folder), work
+moves by pull requests that people merge and there is no staging queue to
+join: say so, follow `promotion_due` from `sdlc-agents conflicts` instead, and
+stop.
+
 Every form of `sdlc-agents promote deploy`, `--rebuild` included, runs only
 from a checkout that carries the engine itself, so the installed engine
 always refuses it, and refuses `promote join staging` unless the join is

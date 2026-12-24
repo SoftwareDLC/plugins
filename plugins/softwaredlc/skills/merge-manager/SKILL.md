@@ -12,6 +12,11 @@ The queue is the SoftwareDLC coordination engine's, the `sdlc-agents` command
 of the `@software-dlc/agents` package; `sdlc-agents promote --help` gives its
 contract.
 
+When the project's workflow says `promotion_record: pull_requests`
+(`sdlc-coordination/workflow.json`, the home repository's in a folder), people
+merge its work by pull request and there is no queue to manage: say so and
+stop.
+
 Everything a batch does is code. You add judgment only where this skill says
 so, and the queue's records, not your conversation, carry the state.
 
@@ -226,6 +231,9 @@ session, a session idle since before a machine sleep in the hour after the
 machine woke, a held, managed or batched entry, and another provider's thread
 stay where they are. So does an idle session whose own `promote wait` for the
 stage runs, or ended by itself in the last five minutes: that wait wakes it.
+The exception is a machine sleep of five minutes or more during the wait: the
+session is then not woken until it has a turn, so once the hour after the
+machine woke has passed, its entry moves back like any other.
 
 1. When `--serve` ends with `moved_back`, send each `wake` it returns with
    your provider's messaging tool (SendMessage in Claude Code): those entries

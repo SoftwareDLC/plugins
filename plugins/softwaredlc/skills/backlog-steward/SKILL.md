@@ -37,8 +37,8 @@ The records decide each case, and `sdlc-agents stuck` reads them:
   days.
 
 The user's list also cleans itself: `stuck --apply` and the hourly timer
-record a merge task done once Git shows its commits on `origin/main`
-(`assignment_shipped`), and withdraw a continue task nothing needs any more
+record a merge task done once Git shows its commits on `origin/main`, or the
+promotion record shows its pull requests merged (`assignment_shipped`), and withdraw a continue task nothing needs any more
 (`continue_superseded`). Those are not yours to do.
 
 ## Take the role

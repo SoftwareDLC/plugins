@@ -62,7 +62,9 @@ the user to try something in the app without a cited, passed run of the
 engine's own walkthrough at the current commit, and one that names an
 environment by its address without such a run of that environment. That
 walkthrough needs a walkthrough spec most projects do not have, and the hook
-counts no other evidence. So when it refuses, say plainly that the engine's
+counts no other evidence, unless the project changed `turn.walkthrough` under
+`rules` in `engine-rules.json` (with `command`, its own check decides). So
+when it refuses, say plainly that the engine's
 walkthrough was not run, cite the walk you did record, and end the turn. It
 reads no environment from words such as "on staging": naming the right one
 is yours.
