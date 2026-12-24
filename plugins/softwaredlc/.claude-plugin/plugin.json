@@ -1,6 +1,6 @@
 {
   "name": "softwaredlc",
-  "version": "0.15.27",
+  "version": "0.15.28",
   "description": "(Beta) Build a first SoftwareDLC graph from your code, and let your coding agent inspect and author SoftwareDLC graph proposals in an explicitly bound local AI worktree, for people to review and apply.",
   "author": {
     "name": "SoftwareDLC",
