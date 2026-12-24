@@ -182,7 +182,9 @@ land --fixes <issue>`. Resolve one that is not a problem with its reason and
 evidence, and `sdlc-agents issue reject` one that belongs to another active
 thread."
 
-The user opens each proposal from your thread's card in the SDLC view.
+The user opens each proposal from your thread's card in the SDLC extension
+for VS Code. The browser view does not show proposals yet, so name each one
+in your reply too.
 Never run `status split` or `status handoff` for the backlog: a running
 terminal watch would open those without a choice per issue. Never start a
 session.

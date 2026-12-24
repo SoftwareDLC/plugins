@@ -66,9 +66,13 @@ graph into Claude Code:
   verified findings (`sdlc-agents evaluation`). The plugin ships 24 of them
   in Claude Code (`softwaredlc:change-reviewer`, `softwaredlc:finding-verifier`
   and others); a role your project defines under the same name is used
-  instead, and a role neither provides is reported as left out. `triager` works the backlog
-  of issues nobody owns, and `promote-staging` takes your turn in the staging
-  queue; the engine deploys staging only from a repository that carries the
+  instead, and a role neither provides is reported as left out. Some
+  reviews need a role you define yourself, because the plugin does not ship
+  it: `public_claims_reviewer` for a change to your public pages, READMEs,
+  listings or docs (the `public-site` record in your workflow),
+  `legal_flagger` for legal text, and `data_reviewer` for a database schema,
+  among others. `triager` works the backlog of issues nobody owns, and
+  `promote-staging` takes your turn in the staging queue; the engine deploys staging only from a repository that carries the
   engine itself, so with the installed engine the deploy stays your
   project's own.
 
@@ -124,8 +128,9 @@ proposal, the commit and production), a managed SoftwareDLC rules section in
 the repository's `AGENTS.md` (with an `@AGENTS.md` line in `CLAUDE.md`),
 your agent providers' repository hooks and a Git pre-push guard, permission
 rules for your agents (in `.claude/settings.json` and
-`.codex/rules/sdlc-agents.rules`), and starts the local graph. It then shows
-the commit that adds these files to the repository.
+`.codex/rules/sdlc-agents.rules`), and starts the local graph (add
+`--no-local-graph` if your team plans somewhere else). It then prints how to
+bring these files in, by a commit or a pull request.
 
 ## What the plugin runs, sends and stores
 
