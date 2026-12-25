@@ -63,7 +63,7 @@ Section ID: `pull-request` (workflow)
 Section ID: `review` (workflow)
 
 1. The reviewer opens the project’s Pull Requests tab and then the pull request. It opens in the editor, compared with main, with the pull request panel beside the graph.
-2. If the panel offers Prepare, the reviewer chooses it: it saves the automatic decisions for this comparison. Any conflicting node or relationship must be resolved before approval.
+2. If the panel offers Prepare, the reviewer chooses it: it saves the automatic decisions for this comparison. Every conflict, and every other item that both branches changed differently, needs a decision before approval. Open the Data tab beside Graph, select each item marked Conflict or Needs a decision, and choose Source or Target, or combine the two with Merge or Keep both changes where that is offered.
 3. The reviewer chooses Approve. The panel counts approvals against those required, such as Approvals: 1/1; the project’s branch rules set how many approvals a merge needs.
 An approval holds for this exact comparison. A new commit to either branch makes it stale, and the pull request must be approved again.
 
