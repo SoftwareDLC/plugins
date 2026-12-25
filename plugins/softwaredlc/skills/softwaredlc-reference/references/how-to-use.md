@@ -3,7 +3,7 @@
 
 Reference ID: `how-to-use` · Version: 2026-12-03 · Topics: workflow, overview
 
-Three ways to start and reach a first reviewed change: in the hosted app, with a click-by-click first change from invitation to merge, on your own machine with the sdlc command line, and with your AI agent; how to coordinate several agents in one repository; and what to do when a step is refused.
+Three ways to start and reach a first reviewed change: in the hosted app, on your own machine with the sdlc command line, and with your AI agent; how to coordinate several agents in one repository; and what to do when a step is refused.
 
 ## Choose a path
 
@@ -24,58 +24,8 @@ Section ID: `hosted-app` (workflow)
 3. Your Dashboard (/dashboard) lists your organizations. Open one and create a project there, or open a project you were given access to.
 4. Model your system in the graph editor: the products, features and stories it serves, its architecture, APIs, data and screens, connected by typed relationships.
 5. Work on a branch: create one for a change, make your edits, and commit them. The built-in AI assistant can answer questions and draft edits on the branch for you to review; it spends AI credits, which the organization buys separately from Platform.
-6. Compare the branch with its base, open a pull request, get it approved, and merge it. The pull request keeps the reasoning behind the change. The next sections, Your first change, walk through each click.
-
-## Your first change: 1. Join the organization
-
-Section ID: `first-change` (workflow)
-
-Steps 1 to 6 take one small change through the hosted app: join an organization, create a branch, change the graph, open a pull request, have it approved, and merge it into main. Steps 2 to 6 need write access to the project, and merging with Merge Commit in step 6 needs manage access. An owner or admin of the organization grants both; a seat alone grants neither. Someone else with write access reviews and approves your pull request in step 5. If a step is refused, see the last section of this page.
-Before anyone invites you, create your SoftwareDLC account at /signup and confirm its email address. An invitation sent to an address that has no account yet cannot be accepted, even after you sign up.
-1. Open the invitation email and follow its link, “Sign in to review the invitation before accepting it”. After you sign in it opens your Invites page (/invites).
-2. Find the organization’s row and choose Accept. The “Accept invitation?” dialog shows the organization and project permissions you are offered; choose Accept again.
-3. Open your Dashboard (/dashboard) and then the organization. Its Projects page lists the projects you can open.
-
-## Your first change: 2. Create a branch
-
-Section ID: `first-change-branch` (workflow)
-
-1. Open the project. The graph editor opens on main.
-2. In the editor’s toolbar, open the Target Branch selector and type a short name for your change, such as add-checkout-story. Choose the row Create Target Branch "add-checkout-story".
-3. The editor opens your new branch. A branch starts from the branch you have open, so create it while main is open.
-
-## Your first change: 3. Make one small change
-
-Section ID: `first-change-edit` (workflow)
-
-1. Select a node in the graph. Its panel shows the node’s name and its Description; add a sentence to the description. Or add a node from the Insert menu, such as Insert, then User Story.
-2. Save your edits with File, then Save (⌘S).
-3. Commit them: choose the Commit changes button in the toolbar, or File, then Commit. In “Create Commit”, write a Message that says what changed and why, and choose Create. Review shows the change before you commit it.
-
-## Your first change: 4. Open a pull request
-
-Section ID: `first-change-pull-request` (workflow)
-
-1. In the toolbar, set Target Branch to main and Source Branch to your branch.
-2. Choose the Create pull request button in the toolbar, or Git, then Create Pull Request.
-3. The “Create Pull Request” dialog reads From your branch into main. Give it a Title and choose Create Pull Request.
-
-## Your first change: 5. Review and approve
-
-Section ID: `first-change-review` (workflow)
-
-1. The reviewer opens the project’s Pull Requests tab and then the pull request. It opens in the editor, compared with main, with the pull request panel beside the graph.
-2. If the panel offers Prepare, the reviewer chooses it: it saves the automatic decisions for this comparison. Any conflicting node or relationship must be resolved before approval.
-3. The reviewer chooses Approve. The panel counts approvals against those required, such as Approvals: 1/1; the project’s branch rules set how many approvals a merge needs.
-An approval holds for this exact comparison. A new commit to either branch makes it stale, and the pull request must be approved again.
-
-## Your first change: 6. Merge into main
-
-Section ID: `first-change-merge` (workflow)
-
-1. In the pull request panel choose Merge, or Git, then Merge Pull Request.
-2. In “Merge Pull Request”, choose Fast-Forward to keep a linear history, or Merge Commit to record an explicit merge commit. Fast-Forward is offered only when the pull request can fast-forward main. Choosing either merges at once.
-3. The panel shows Merged. Open main to see your change.
+6. Compare the branch with its base, open a pull request, get it approved, and merge it. The pull request keeps the reasoning behind the change.
+Your first change (/docs/first-change) walks through each click, from the invitation to the merge.
 
 ## On your own machine with the sdlc command line
 
@@ -96,7 +46,7 @@ When several coding agents work in one repository at once, SoftwareDLC’s coord
 1. Install Node.js 22 or newer and Python 3.9 or newer as python3, then both packages in your own terminal: npm install -g @software-dlc/cli @software-dlc/agents.
 2. At the top of your repository, run sdlc-agents setup yourself. It shows what it would do and writes nothing until you confirm. It writes the settings in sdlc-coordination/project.json and a starter workflow in sdlc-coordination/workflow.json (agents plan, build, test and land; you select between competing plans and approve accepting a proposal, the commit and production; change it as you like), adds the agents’ workflow rules to AGENTS.md, registers the agent tools’ hooks, and starts the local graph (add --no-local-graph if your team plans somewhere else). Your agents then follow those rules themselves, such as claiming the files a task changes before changing them.
 3. Commit the files setup lists, or bring them in by pull request, as it prints: new worktrees read the committed copy.
-4. Give each agent’s thread its own branch, in its own worktree beside the main checkout, such as git worktree add -b fix-login ../.sdlc-worktrees/fix-login. Inside Claude Code or Codex the engine knows which thread runs a command; anywhere else, name the thread first, such as export SDLC_AGENT_THREAD=me:login.
+4. Give each agent’s thread its own branch, in its own worktree beside the main checkout, such as git worktree add -b fix-login ../.sdlc-worktrees/fix-login. Inside Claude Code or Codex the engine knows which thread runs a command; anywhere else, name the thread first, such as export SDLC_AGENT_THREAD=me:login. In a terminal where you did that, run unset SDLC_AGENT_THREAD before you push yourself, since the engine takes that terminal for an agent’s.
 5. See who is doing what: sdlc-agents status show --all lists the recent threads and every open hold, and sdlc-agents conflicts checks whether your work overlaps anyone’s.
 6. Each thread lands its finished work through the queue: sdlc-agents promote join main --check "<your tests>", then sdlc-agents promote land --note "<what changed>" when its turn comes. main names the queue, whatever your integration branch is called. Pushing the integration branch to your remote stays yours.
 sdlc-agents --help lists every command, and the @software-dlc/agents package’s README on npm walks through setup, the agents’ daily loop and sdlc-agents uninstall.
@@ -108,9 +58,9 @@ Section ID: `ai-agents` (workflow)
 1. Connect your agent to SoftwareDLC’s hosted MCP connector. In Claude Code the SoftwareDLC plugin includes it, and you sign in with /mcp before it answers any tool call.
 2. Ask about SoftwareDLC: the connector’s search_sdlc_reference and fetch_sdlc_reference tools read these docs and need no project. The plugin’s softwaredlc-reference skill carries the same text and needs no sign-in at all.
 3. Ask about your projects: once you sign in, list_targets lists the organizations, projects and branches you can read, and search_branch searches the branch you pick.
-4. Propose a change for review: on a repository bound to a SoftwareDLC project, the plugin’s sdlc-worktree skill lets your agent edit, validate and compare the graph in an isolated AI worktree. Applying, committing and merging the change stay with people.
+4. Propose a change for review: on a repository bound to a SoftwareDLC project, the plugin’s sdlc-worktree skill lets your agent edit, validate and compare the graph in an isolated SDLC worktree. Applying, committing and merging the change stay with people.
 The Developers reference at /developers lists the exact API and MCP contracts, scopes and limits. It needs you to sign in.
-The public graph schema vocabulary (reference public-graph-schema) lists every public node type and relationship type, with the pairs each relationship allows.
+The public graph schema vocabulary (/docs/public-graph-schema) lists every public node type and relationship type, with the pairs each relationship allows.
 
 ## If a step is refused
 

@@ -124,9 +124,9 @@ landed in a batch now". Then:
 3. Run `sdlc-agents promote batch main` from your worktree, as a background
    task when the members' checks are long. It runs each check in the batch
    worktree through the heavy queue itself. `--check-timeout` (1800 seconds)
-   covers a check's wait in that queue as well as its run, and a check that
-   times out counts as failed: raise it when `sdlc-agents heavy status` shows
-   a long queue. The command is your whole turn: do not run `promote start`,
+   covers a check's run and not its wait in that queue, and a check that
+   times out counts as failed: raise it for a check that needs longer to
+   run. The command is your whole turn: do not run `promote start`,
    `land`, or `leave` for it.
 4. Send every `wake` message in the result with your provider's messaging
    tool (SendMessage in Claude Code), as its `how` says. Each is also a
@@ -163,7 +163,8 @@ landed in a batch now". Then:
      `sdlc-agents promote batch main` again, since no wake comes when it
      goes.
 6. After every batch that ran, run `sdlc-agents promote batch main` again
-   until it returns `batch: null`. Entries that became managed while your
+   until it returns `batch: null`, or a batch stops because a check never
+   started. Entries that became managed while your
    batch was open send you no wake, and neither do `kept` members.
 
 ## When a batch stops
@@ -174,6 +175,12 @@ landed in a batch now". Then:
   `locked`, the lock is stale: act on it as step 5 says. Otherwise run the
   batch again; a lock that stays past 5 minutes is then named in
   `blocked_by`.
+- **`stopped` says a check never started**: it waited two hours for a place
+  in this machine's heavy queue, and the members stay managed. Neither a
+  member nor `main` is at fault, unless `stopped` first names a check that
+  failed: then only the run to find whose change it is never started, so read
+  that failure too. Find what holds the queue with `sdlc-agents heavy
+  status`, and run the batch again once it moves.
 - **The check fails on `main` itself** (`stopped` names the batch worktree):
   no member is at fault and nothing more landed (groups before it have
   landed). Install the project's

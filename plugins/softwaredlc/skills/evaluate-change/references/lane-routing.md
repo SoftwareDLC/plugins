@@ -78,7 +78,7 @@ Do not run every role on every change. Run maintainability, architecture,
 product, and product learning by scope or cadence. Run the design-system
 family for UI-styling checkpoints and the UX family for changed journeys or by
 cadence; `ux_reviewer` needs the same isolated environment as
-`customer_simulator`. Run `public_claims_reviewer` when a change touches any
+`customer_simulator`, except in a Journey review ([isolation](isolation.md)). Run `public_claims_reviewer` when a change touches any
 part of the workflow's `public-site` record (pages, READMEs, listings, public
 docs, plugin skills, installed rules) and `legal_flagger` when it touches legal text, licences, or how personal
 data or payment is handled, and both before a public release; neither writes or

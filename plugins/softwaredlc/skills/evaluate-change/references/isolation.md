@@ -29,8 +29,12 @@ generators, or stateful sequences:
 - Cleanup limited to resources created by the run.
 
 Fail closed if any prerequisite is missing. Never fall back to the developer's
-shared local database or other user-owned state. Never reset, drop, replace,
-or recreate it.
+shared local database or other user-owned state. The one exception is a Journey
+review, where the project allows it: `ux_reviewer` may use that database inside
+organizations made for the review, and opens no other. That lane needs no
+checkpoint worktree or isolated environment: it walks the server already
+running the reviewed commit, and the only files it writes are its screenshots.
+Never reset, drop, replace, or recreate the database.
 
 Until the project proves independent application hostnames, browser and auth
 sessions, storage, and callbacks per lane, run only one stateful runtime lane

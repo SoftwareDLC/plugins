@@ -1,9 +1,9 @@
 <!-- Generated from the SoftwareDLC public reference corpus. Do not edit. -->
 # What SoftwareDLC is
 
-Reference ID: `what-is-softwaredlc` · Version: 2026-12-03 · Topics: overview, value
+Reference ID: `what-is-softwaredlc` · Version: 2026-12-03 · Topics: overview, value, mental_model
 
-An overview of SoftwareDLC as a connected Software Development Lifecycle (SDLC) system, the value it provides across product and engineering work, and its release status (Beta).
+SoftwareDLC is a connected Software Development Lifecycle (SDLC) system. This page covers the value it provides across product and engineering work, how to reason in it, and its release status (Beta).
 
 ## System purpose
 
@@ -20,6 +20,17 @@ Section ID: `agentic-lifecycle` (overview)
 We expect AI agents to do more and more of the software lifecycle, and SoftwareDLC is built for that. It supports an Agentic Software Development Lifecycle (A-SDLC): agents carry out most of the work in every phase, and people direct the work and approve what reaches production.
 Agents read the same graph people do. In the hosted app their changes arrive as a proposal on a branch that people review and accept; on your machine you review an agent's graph edits with sdlc workspace diff.
 SoftwareDLC's coordination engine, the @software-dlc/agents package (sdlc-agents), runs on your own machine and automates the core of an agentic development lifecycle (ADLC): it tracks what each agent is doing, tells an agent when another is changing the same files, and lands their work one change at a time through a checked queue.
+
+## How to reason in SoftwareDLC
+
+Section ID: `reasoning-principles` (principles)
+
+Model durable claims rather than every incidental detail.
+Prefer meaningful relationships; keep labels, classification, and ownership as metadata when they are not semantic edges.
+Keep semantic identity separate from presentation, layout, filters, and projections.
+Honor the project’s document authority; connect source, tests, and runtime evidence to graph claims without silently superseding accepted requirements.
+Use bounded projections to answer focused product, story, architecture, interface, data-flow, or change questions.
+Keep AI and human proposals isolated until validation, comparison, and explicit user acceptance.
 
 ## Product value
 

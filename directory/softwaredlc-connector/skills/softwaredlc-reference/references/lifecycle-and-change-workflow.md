@@ -11,7 +11,7 @@ Section ID: `proposal-loop` (workflow)
 
 For graph proposal work, resolve an exact destination and inspect current context.
 Create a coherent isolated proposal; validate it and compare it with authoritative base and current state before handoff.
-In the local AI worktree workflow, hand the proposal to the user for apply, commit, pull-request, approval, and merge decisions. Saving a proposal does not accept it into user-owned branch state.
+In the local SDLC worktree workflow, hand the proposal to the user for apply, commit, pull-request, approval, and merge decisions. Saving a proposal does not accept it into user-owned branch state.
 A graph proposal may follow documentary exploration or implementation. This proposal loop is not a requirement to model every task up front.
 
 ## Change safety
@@ -65,8 +65,8 @@ Section ID: `branch-worktree-concepts` (definitions)
 A Git branch is a source-history ref, independent of SDLC branch identity.
 A Git worktree isolates a source checkout. Creating one does not allocate an SDLC branch, graph proposal, or backend runtime.
 An SDLC branch is a logical graph state/history destination. It owns mutable user working graph data and advances history through authorized operations.
-An SDLC AI worktree is a persisted isolated proposal with an immutable base, revisions, and an acceptance boundary. It is not merely a temporary runtime directory.
-The current MVP has one AI integration worktree per SDLC branch. Two Git worktrees bound to that branch share a graph proposal; they are not independent graph alternatives.
+An SDLC worktree is a persisted isolated proposal with an immutable base, revisions, and an acceptance boundary. It is not merely a temporary runtime directory.
+The current MVP has one SDLC worktree per SDLC branch. Two Git worktrees bound to that branch share a graph proposal; they are not independent graph alternatives.
 Preserve explicit writer/session coordination and runtime selection. Separate alternative branches do not automatically require separate Git worktrees; concurrent writable source or runtime work may require isolation.
 
 ## Workflow routing and stronger contracts

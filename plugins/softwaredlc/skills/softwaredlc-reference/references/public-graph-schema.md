@@ -93,7 +93,7 @@ schema: A reusable structured data contract referenced by functions, operations,
 code: A concrete source artifact such as a file, module, or snippet linked to a modeled concept.
 team: A group of members that owns work, at the root or under its parent team, with a key unique among teams.
 job_function: A kind of work a member of the organization does, such as Engineering Manager or Reviewer, at the root or under its parent job_function, with a key.
-post: One job_function staffed in one team: it sits under the team and instantiates exactly one job_function.
+position: A job in one team, such as Head of Engineering, with a key: it sits under the team, instantiates each job_function it carries, and reports to at most one other position.
 access_role: A named set of actions, such as graph.edit, that grants from a job_function or an access_policy confer.
 access_policy: An attribute rule that allows or denies one access role to the members and resources it matches, with a reason.
 slot: A named part a workflow step needs someone to play, such as reviewer or approver, which job functions fill.
@@ -537,16 +537,16 @@ Every job_function node needs its label and its data.job_function block.
 Optional fields under data: job_function.requires_person (boolean); job_function.escalable (boolean)
 Minimal valid data: {"label":"Engineer","job_function":{"key":"engineer"}}
 
-## Node type: post
+## Node type: position
 
-Section ID: `schema.node-types.post` (node_type)
+Section ID: `schema.node-types.position` (node_type)
 
-One job_function staffed in one team: it sits under the team and instantiates exactly one job_function.
+A job in one team, such as Head of Engineering, with a key: it sits under the team, instantiates each job_function it carries, and reports to at most one other position.
 
 Allowed parent types: team (a parent is required)
-Required fields under data: label
-Every post node needs its label.
-Minimal valid data: {"label":"Platform engineer"}
+Required fields under data: label; position.key
+Every position node needs its label and its data.position block.
+Minimal valid data: {"label":"Platform engineer","position":{"key":"platform_engineer"}}
 
 ## Node type: access_role
 
@@ -617,7 +617,9 @@ schema_ref: The source uses the target schema as a structured data contract.
 imports: The source has a build-time dependency on the target reusable artifact.
 journey_continuation: After the source story's outcome (an end node), the actor continues with a different story (its start node); journeys are named by a story's journey_entry label.
 available_on: The source story must be doable on the target surface (a website, app, plugin or CLI component, API gateway, or a page or operation for part of one); order says the order surfaces are built in, and deferred marks a surface required later. It says required, not built: implements says built.
-instantiates: A post staffs the target job_function in its team; a post has exactly one.
+instantiates: The source position carries the target job_function; a position carries one or more.
+reports_to: The source position reports to the target position, in any team; a position reports to at most one, and never in a loop.
+dotted_line_to: The source position also answers to the target position, which is not the one it reports to; it gives no authority.
 fills: Holders of the source job_function perform the target workflow slot.
 grants: The source job_function or access_policy confers the target access_role. A grant from a job_function names its scope (team, team_subtree, org, or none); an access_policy has exactly one grant, with no scope.
 authorizes: The source identity provider, or a custom authorizer, checks who is calling before the target runs: one route, or every route of a gateway, as a Cognito user pool or a Lambda authorizer guards a route.
@@ -957,10 +959,28 @@ Allowed node pairs (source -> targets):
 
 Section ID: `schema.relationship-types.instantiates` (relationship_type)
 
-A post staffs the target job_function in its team; a post has exactly one.
+The source position carries the target job_function; a position carries one or more.
 
 Allowed node pairs (source -> targets):
-- post -> job_function
+- position -> job_function
+
+## Relationship type: reports_to
+
+Section ID: `schema.relationship-types.reports_to` (relationship_type)
+
+The source position reports to the target position, in any team; a position reports to at most one, and never in a loop.
+
+Allowed node pairs (source -> targets):
+- position -> position
+
+## Relationship type: dotted_line_to
+
+Section ID: `schema.relationship-types.dotted_line_to` (relationship_type)
+
+The source position also answers to the target position, which is not the one it reports to; it gives no authority.
+
+Allowed node pairs (source -> targets):
+- position -> position
 
 ## Relationship type: fills
 

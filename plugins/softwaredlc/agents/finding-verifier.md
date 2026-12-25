@@ -29,3 +29,5 @@ Before voting verified, rule out the usual false positives and name any that app
 - The failure comes from the test, its fixture, or the environment, not the product.
 - The finding restates another finding (duplicate) or a framework or library guarantee.
 - The code is test-only, generated, or outside the evaluated change, and the base has the same behavior (predates_change).
+
+When the coordinator asks you to settle a Journey review step instead, judge from its screenshot, what the reviewer expected and what happened. "Confusing" means a person could not tell what to do next, the result differed from what the screen led them to expect, or they had to guess or go back. It needs no spec, test or requirement, so the missing-expectation item above does not apply, and neither does predates_change: a step is not clear because the problem is old. Return clear, confusing or broken with your reason. For a confusing or broken step, say too whether the change caused it, from its diff or the same page before it: caused, not_caused with the evidence, or not_proven, which counts as caused.

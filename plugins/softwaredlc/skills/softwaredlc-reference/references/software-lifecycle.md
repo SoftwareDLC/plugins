@@ -5,6 +5,24 @@ Reference ID: `software-lifecycle` · Version: 2026-12-03 · Topics: workflow, o
 
 The six phases of building software (Plan, Design, Implement, Test, Release and Maintain), what happens in each, how work moves between them, and what SoftwareDLC does in each.
 
+## The cycle at a glance
+
+Section ID: `the-cycle` (definitions)
+
+The six phases in order, starting at Plan (outlined), and its loops: what Maintain learns starts the next cycle, and any phase can go back to an earlier one.
+1. Plan: What to build and why
+2. Design: How it will work
+3. Implement: Tasks, branches and code
+4. Test: Reviews and checks
+5. Release: Land, then deploy
+6. Maintain: Support, fixes, operations
+Maintain → Plan: Issues start the next cycle
+Any phase → any earlier phase: Work goes back to wherever the problem started, as often as it needs to. For example:
+Design → Plan: Designing shows that a requirement is missing or wrong
+Test → Implement: A check finds a bug in the code
+Test → Plan: Trying the change shows that the plan itself was wrong
+Release → Test: Each environment, such as staging and then production, is released to and tested in turn
+
 ## The six phases
 
 Section ID: `six-phases` (overview)
@@ -15,20 +33,6 @@ Each phase has a lead role, and may have review steps and gates. A gate is an ap
 In the hosted app, the phases happen around a branch of your project's graph: you plan and design in the graph editor, and a pull request's review and merge are its Test and Release (see How to use SoftwareDLC, /docs/how-to-use).
 On your own machine, SoftwareDLC's coordination engine (the @software-dlc/agents package) runs the phases for several AI agents at once. Its setup writes the public Solo with agents starter workflow to sdlc-coordination/workflow.json, which you can change. The steps, gates and lead roles below are that starter's, derived from the workflow SoftwareDLC's own team runs. Unless a step says when it runs, it is due for changes to code. Customer workshop, Technical design review, Customer design walkthrough and Hands-on walkthrough start once you list the folders each one covers in sdlc-coordination/branch-rules.json. The reviews of screens against your design system and their designs come due for React files (.tsx) under app/ or components/, when the change's plan changes those designs.
 You do not have to model every phase up front. The graph can start sparse and grow as plans and decisions become durable.
-
-## The cycle at a glance
-
-Section ID: `the-cycle` (definitions)
-
-The six phases in order, starting at Plan (outlined), the loop that starts the next cycle, and one example of going back: any phase can return to an earlier one.
-1. Plan: What to build and why
-2. Design: How it will work
-3. Implement: Tasks, branches and code
-4. Test: Reviews and checks
-5. Release: Land, then deploy
-6. Maintain: Support, fixes, operations
-Maintain → Plan: Issues start the next cycle
-Test → Design: Back to an earlier phase, such as Design
 
 ## One change, start to finish
 
