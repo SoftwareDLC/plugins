@@ -5,6 +5,19 @@ Reference ID: `who-softwaredlc-works-for` · Version: 2026-12-03 · Topics: over
 
 The people on a software team and the AI agents beside them: who takes part, how an organization is modeled as teams, job functions, positions and holders, how people or agents fill the workflow roles, and what stays with people.
 
+## The team at a glance
+
+Section ID: `the-team` (overview)
+
+People and AI agents work on the same project. People decide, and agents can carry out most of the work.
+One team, people and agents: Everyone works from the same graph
+Founder or buyer: Starts and owns the organization
+Owners and admins: Invite people and grant access
+Members: Plan, design, build, test and review
+Approvers: Make the decisions that stay with people
+AI agents: Carry work through the phases
+Support staff: Log what your users report
+
 ## Who takes part
 
 Section ID: `who-takes-part` (overview)

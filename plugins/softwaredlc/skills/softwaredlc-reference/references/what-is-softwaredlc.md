@@ -5,6 +5,19 @@ Reference ID: `what-is-softwaredlc` · Version: 2026-12-03 · Topics: overview, 
 
 SoftwareDLC is a connected Software Development Lifecycle (SDLC) system. This page covers the value it provides across product and engineering work, how to reason in it, and its release status (Beta).
 
+## One graph, many views
+
+Section ID: `one-graph` (overview)
+
+Your software's intent, design, code and change history are connected in one system graph. Each view of it answers one kind of question.
+One system graph: Intent, design, code references and change history, connected
+Product view: What it does, and who it serves
+Story path: How someone reaches a goal
+C4 view: How the system is built
+API view: What each interface promises
+Data flow: Where data is read and written
+Change comparison: What a branch would change
+
 ## System purpose
 
 Section ID: `system-purpose` (overview)
@@ -46,4 +59,4 @@ Section ID: `release-status` (boundaries)
 
 SoftwareDLC is in Beta: it is pre-release software, not a generally available product.
 Skills, tools, the graph schema, and this reference can still change between versions.
-Do not describe SoftwareDLC as generally available or production-ready, its Terms and Privacy Policy as legally approved final policy, or the product as carrying compliance, certification, or enterprise assurances.
+SoftwareDLC should not yet be described as generally available or production-ready, its Terms and Privacy Policy as legally approved final policy, or the product as carrying compliance, certification, or enterprise assurances.

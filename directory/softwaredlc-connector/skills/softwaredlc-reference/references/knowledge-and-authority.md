@@ -5,6 +5,16 @@ Reference ID: `knowledge-and-authority` · Version: 2026-12-03 · Topics: author
 
 How SoftwareDLC separates public understanding from authenticated organization, project, branch, proposal, and lifecycle capabilities.
 
+## From reading to changing
+
+Section ID: `reading-to-changing` (workflow)
+
+Anyone can learn about SoftwareDLC. Reading and changing a project each need their own permission.
+1. Learn: These docs need no sign-in
+2. Sign in: Your credentials say who you are
+3. Read: Your permissions set which projects you see
+4. Change: Each kind of change is authorized separately
+
 ## Progressive authority
 
 Section ID: `progressive-authority` (principles)

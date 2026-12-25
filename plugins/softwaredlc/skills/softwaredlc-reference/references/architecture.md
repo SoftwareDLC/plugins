@@ -5,14 +5,6 @@ Reference ID: `architecture` · Version: 2026-12-03 · Topics: overview, mental_
 
 SoftwareDLC drawn as C4 diagrams: its system context, its containers in the cloud and on your machine, and the key components of the hosted app, with how to model your own system the same way.
 
-## Reading these diagrams
-
-Section ID: `c4-levels` (overview)
-
-C4 describes a software system at four levels of zoom: its context, its containers, the components inside a container, and the code. This page shows SoftwareDLC at the first three.
-Each diagram is followed by its elements and relations as text. AI agents reading this page through the reference tools get the same elements and relations.
-Every element stands for a node in SoftwareDLC’s own graph. The diagrams group those nodes for reading, so a part drawn here as a component may be a container node in that graph.
-
 ## System context
 
 Section ID: `system-context` (definitions)
@@ -29,6 +21,14 @@ Reviewer → SoftwareDLC: Approves and merges pull requests
 Your AI agent → SoftwareDLC: Reads the graph and proposes changes
 SoftwareDLC → GitHub: Links graph nodes to source repositories
 SoftwareDLC → Stripe: Bills subscriptions and AI credits
+
+## Reading these diagrams
+
+Section ID: `c4-levels` (overview)
+
+C4 describes a software system at four levels of zoom: its context, its containers, the components inside a container, and the code. This page shows SoftwareDLC at the first three.
+Each diagram is followed by its elements and relations as text. AI agents reading this page through the reference tools get the same elements and relations.
+Every element stands for a node in SoftwareDLC’s own graph. The diagrams group those nodes for reading, so a part drawn here as a component may be a container node in that graph.
 
 ## Containers
 

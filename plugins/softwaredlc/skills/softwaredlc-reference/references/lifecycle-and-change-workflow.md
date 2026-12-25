@@ -5,6 +5,17 @@ Reference ID: `lifecycle-and-change-workflow` · Version: 2026-12-03 · Topics: 
 
 Flexible exploration, planning and implementation with coherent graph proposals, explicit artifact responsibilities, and unchanged authority boundaries.
 
+## A change at a glance
+
+Section ID: `change-at-a-glance` (workflow)
+
+How a graph change usually moves. Start at the step your work needs, and go back when the evidence calls for it.
+1. Explore: Try ideas in documents or in the graph
+2. Propose: Write one coherent, isolated proposal
+3. Validate and compare: Check it against its base and the current state
+4. Hand over: People apply, commit, approve and merge
+5. Reconcile: Once it is built, check the graph against the code
+
 ## Proposal loop
 
 Section ID: `proposal-loop` (workflow)

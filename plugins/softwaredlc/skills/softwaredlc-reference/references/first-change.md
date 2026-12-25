@@ -5,14 +5,26 @@ Reference ID: `first-change` · Version: 2026-12-03 · Topics: workflow
 
 Take one small change through the hosted app, click by click: join an organization, create a branch, edit the graph, open a pull request, have it approved, and merge it into main.
 
+## Six steps to a merged change
+
+Section ID: `six-steps` (workflow)
+
+One small change, from invitation to main. Choose a step to go to its clicks.
+1. Join the organization: Accept your invitation
+2. Create a branch: Start it from main
+3. Make one small change: Edit, save and commit
+4. Open a pull request: From your branch into main
+5. Review and approve: Someone else checks it
+6. Merge into main: Your change is in
+
 ## Before you start
 
 Section ID: `before-you-start` (workflow)
 
 Create your SoftwareDLC account at /signup and confirm its email address before anyone invites you. An invitation sent to an address that has no account yet cannot be accepted, even after you sign up.
-Ask an owner or admin of the organization for write access to the project; merging with Merge Commit in step 6 needs manage access. A seat alone grants neither.
+Ask an owner or admin of the organization for write access to the project. Ask for manage access instead if you will merge with Merge Commit in step 6. A seat alone grants neither.
 Someone else with write access reviews and approves your pull request in step 5.
-If a step is refused, the last section of How to use SoftwareDLC (/docs/how-to-use) says why and what to do.
+If a step is refused, the last section of How to use SoftwareDLC (/docs/how-to-use#if-refused) says why and what to do.
 
 ## 1. Join the organization
 

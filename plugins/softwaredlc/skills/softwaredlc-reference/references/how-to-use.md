@@ -5,6 +5,16 @@ Reference ID: `how-to-use` · Version: 2026-12-03 · Topics: workflow, overview
 
 Three ways to start and reach a first reviewed change: in the hosted app, on your own machine with the sdlc command line, and with your AI agent; how to coordinate several agents in one repository; and what to do when a step is refused.
 
+## Three ways in, one graph model
+
+Section ID: `three-ways` (overview)
+
+Start where you work. Choose one to go to its steps.
+One graph model: Your system as nodes and relationships in all three
+In the hosted app: Shared projects, reviews and merges in the browser
+On your own machine: A local graph of your code, with no account
+With your AI agent: It proposes changes, and you review them
+
 ## Choose a path
 
 Section ID: `choose-a-path` (overview)

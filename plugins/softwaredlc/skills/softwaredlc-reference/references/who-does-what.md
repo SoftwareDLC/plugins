@@ -5,14 +5,6 @@ Reference ID: `who-does-what` · Version: 2026-12-03 · Topics: workflow, author
 
 Which role leads, reviews or approves in each phase of the software lifecycle, who takes each step of a change, and where a person decides.
 
-## How roles meet the work
-
-Section ID: `roles-and-work` (overview)
-
-This page pairs the people and agents on a team with the work of a change. The software lifecycle (/docs/software-lifecycle) says what each step is, and Who SoftwareDLC works for (/docs/who-softwaredlc-works-for) says what each role is and who can fill it.
-The pairings are those of the Solo with agents starter workflow: you hold the Approver role, and agents hold the other seven. Your own workflow can pair them differently.
-The approvals that are not yours are given by the agent whose role holds them: the Planner approves starting on the plan, the Designer approves starting code on the design, the Implementer approves going ahead beside an overlapping plan, and the Releaser approves landing, integrating and publishing. Once you add a staging environment, the Releaser also approves deploying to it, and you or your deploy host do the deploy.
-
 ## Roles and phases at a glance
 
 Section ID: `at-a-glance` (definitions)
@@ -24,6 +16,14 @@ Each row is a role and each column is a phase. A role leads the phase, reviews t
 4. Test: Tester leads. Reviewer reviews.
 5. Release: Releaser leads. Approver approves the proposal, the commit and production.
 6. Maintain: Operator leads.
+
+## How roles meet the work
+
+Section ID: `roles-and-work` (overview)
+
+This page pairs the people and agents on a team with the work of a change. The software lifecycle (/docs/software-lifecycle) says what each step is, and Who SoftwareDLC works for (/docs/who-softwaredlc-works-for) says what each role is and who can fill it.
+The pairings are those of the Solo with agents starter workflow: you hold the Approver role, and agents hold the other seven. Your own workflow can pair them differently.
+The approvals that are not yours are given by the agent whose role holds them: the Planner approves starting on the plan, the Designer approves starting code on the design, the Implementer approves going ahead beside an overlapping plan, and the Releaser approves landing, integrating and publishing. Once you add a staging environment, the Releaser also approves deploying to it, and you or your deploy host do the deploy.
 
 ## Who takes each step of a change
 
