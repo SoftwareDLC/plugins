@@ -84,4 +84,4 @@ Context: add a top-level system node for your software and a top-level context n
 Containers: under the context, add a node for each thing that runs or stores data on its own: website and app nodes for what people open, api_gateway for an API, database, object_store, message_broker and cache for data, container or workload for the rest.
 Components: under each container, add component nodes for its main parts, and code nodes for the source files and symbols that build them.
 Connect them with relationships that say what happens: interacts from an actor to the system, website, app or page they use; reads_from and writes_to from a container to its data; uses and depends_on between containers and APIs; and implements from a component or page to the code node that builds it.
-The public graph schema vocabulary (/docs/public-graph-schema) lists every node type and relationship type, the parents each node type allows, and the pairs each relationship allows.
+The public graph schema vocabulary (/docs/public-graph-schema) lists every public node type and relationship type, the parents each node type allows, and the pairs each relationship allows.

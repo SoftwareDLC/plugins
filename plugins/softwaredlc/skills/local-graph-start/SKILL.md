@@ -112,7 +112,7 @@ planning.
 ## 4. Model the code
 
 Read the bundled `softwaredlc-reference` skill's
-`references/public-graph-schema.md` first: it defines every node type,
+`references/public-graph-schema.md` first: it defines every public node type,
 relationship type, and which pairs are valid. Read it, and any other file of
 this plugin, with your file-reading tool, not a shell command, so reading
 never asks the user for permission. Then survey each repository and write
