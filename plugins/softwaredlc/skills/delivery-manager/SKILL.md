@@ -244,14 +244,20 @@ find it:
   rounds. Every other worktree is the user's to decide: `sdlc-agents archive
   worktrees --inventory` says why each stays. The `local-systems-manager`
   skill holds this pool when the user runs it.
-- **Releases.** `release_due` and `release_window_long` in the conflict
-  check, a release batch stuck short of ready, and landings with no
+- **Releases.** `release_due`, `release_window_long` and `release_cuts_held`
+  in the conflict check, a release batch stuck short of ready, and landings with no
   release-note line. Plan and run the releases the user has given you to
   run, with `sdlc-agents release_plan` (`list`, `show`, `move`) and the
   release barrier (`sdlc-agents status barrier close release "<why>"`, then
   `status barrier status release` until `status barrier ready "<evidence>"`
   passes), and bring
-  the user only what only they may do, such as the production merge. A
+  the user only what only they may do, such as the production merge. When a
+  revision must not ship, `sdlc-agents status barrier hold release --from
+  <commit> "<why>"` stops automatic cuts from it on (only an engine the
+  repository carries cuts candidates automatically), `sdlc-agents status
+  barrier abandon --batch <batch> "<why>"` withdraws a ready candidate (do
+  what its `then` says about the candidate's branch), and `sdlc-agents status
+  barrier lift release --fixed-by <commit> "<why>"` names the fix. A
   release the user plans in detail stays theirs: move a member out of it
   only when the member is about to ship.
 - **Knowledge.** Instructions (the repository's agent instructions, its
