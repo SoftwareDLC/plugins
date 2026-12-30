@@ -42,8 +42,8 @@ Public API (v1) (container): The versioned HTTP API that customers and their too
 Developer API and MCP server (container): The HTTP and MCP contracts AI agents use: the hosted connector’s reference and project tools, and proposals written to an isolated SDLC worktree.
 Graph database (data store): The Postgres database that holds organizations, projects, branches, graph content, permissions and billing state.
 SoftwareDLC plugin (container): Skills and MCP servers for Claude Code that let your agent start, read and change a graph.
-sdlc command line (container): The public command line you install from npm (@software-dlc/cli): local graph workspaces, and the local MCP server the plugin starts.
-Local graph (data store): The graph on your machine: its files in folders of your repository that Git ignores, and its history under the repository’s .git folder.
+sdlc command line (container): The public command line you install from npm (`@software-dlc/cli`): local graph workspaces, and the local MCP server the plugin starts.
+Local graph (data store): The graph on your machine: its files in folders of your repository that Git ignores, and its history under the repository’s `.git` folder.
 Team member → Web app: Uses in a browser
 Your AI agent → SoftwareDLC plugin: Runs its skills and tools
 Your AI agent → Developer API and MCP server: Searches the reference and projects over MCP
@@ -80,8 +80,8 @@ Organizations, permissions and billing → Stripe: Takes payments through
 
 Section ID: `model-your-own` (principles)
 
-Context: add a top-level system node for your software and a top-level context node for its C4 context, joined by an implements relationship from the system to the context. Actors and outside systems are top-level nodes beside them.
-Containers: under the context, add a node for each thing that runs or stores data on its own: website and app nodes for what people open, api_gateway for an API, database, object_store, message_broker and cache for data, container or workload for the rest.
-Components: under each container, add component nodes for its main parts, and code nodes for the source files and symbols that build them.
-Connect them with relationships that say what happens: interacts from an actor to the system, website, app or page they use; reads_from and writes_to from a container to its data; uses and depends_on between containers and APIs; and implements from a component or page to the code node that builds it.
+Context: add a top-level `system` node for your software and a top-level `context` node for its C4 context, joined by an `implements` relationship from the system to the context. Actors and outside systems are top-level nodes beside them.
+Containers: under the context, add a node for each thing that runs or stores data on its own: `website` and `app` nodes for what people open, `api_gateway` for an API, `database`, `object_store`, `message_broker` and `cache` for data, `container` or `workload` for the rest.
+Components: under each container, add `component` nodes for its main parts, and `code` nodes for the source files and symbols that build them.
+Connect them with relationships that say what happens: `interacts` from an actor to the system, website, app or page they use; `reads_from` and `writes_to` from a container to its data; `uses` and `depends_on` between containers and APIs; and `implements` from a component or page to the `code` node that builds it.
 The public graph schema vocabulary (/docs/public-graph-schema) lists every public node type and relationship type, the parents each node type allows, and the pairs each relationship allows.

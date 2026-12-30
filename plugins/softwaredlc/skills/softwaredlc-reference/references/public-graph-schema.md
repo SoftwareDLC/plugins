@@ -19,21 +19,21 @@ Tags classify graph content without inventing semantic edges.
 Section ID: `modeling-guidance` (principles)
 
 Use parent hierarchy for ownership and membership; do not duplicate containment with visible edges.
-Each public node type allows certain parent types; the reference an AI agent reads also has a section for each one with those parent types and the fields its domain data requires. A relationship such as implements never makes its target a child: a node sits under one of its allowed parent types, or at the top level where its type allows that.
-A required field such as table.definition is required inside the node type's own data block (data.table) when the node carries that block; some types may leave the block out and others must carry it, and their section says which. Each section with required fields ends with a minimal valid data block showing what those fields look like.
+Each public node type allows certain parent types; the reference an AI agent reads also has a section for each one with those parent types and the fields its domain data requires. A relationship such as `implements` never makes its target a child: a node sits under one of its allowed parent types, or at the top level where its type allows that.
+A required field such as `table.definition` is required inside the node type's own data block (`data.table`) when the node carries that block; some types may leave the block out and others must carry it, and their section says which. Each section with required fields ends with a minimal valid data block showing what those fields look like.
 Choose the narrowest relationship that preserves the intended meaning.
 Each public relationship type allows certain pairs of source and target node types, which its own section of that reference also lists; an edge between any other pair of public node types is refused.
-A local project may declare its own node and relation types in its sdlc-definitions/ folder; before modeling it, run sdlc workspace definitions to list them. Where a declared type names exactly what the code shows, use it rather than a looser built-in path; use a built-in type for everything else; when neither fits, draft a definition for the project's owners to review. Never drop a relationship or record it only in a description because no type fits.
-A local project may also declare fields a built-in node type lacks, such as a queue's visibility timeout, in a fields definition under sdlc-definitions/fields/; a node of a type the definition lists carries them in its data under content_fields, keyed by the definition id, as the definition_hash it pins and its values. Prefer a built-in field when one fits, and declare fields rather than writing such a fact into a label or description. A graph holding declared fields needs sdlc 0.211.0 or newer, and hosted graphs cannot hold declared fields yet. A definition file copied unchanged from another project is the same version only where that project declares the same namespace.
-Model a serverless cloud backend with these shapes: a queue, topic, table, or collection whose events start a function executes that function (or an async_operation), as an SQS event source mapping, an SNS subscription, or a DynamoDB stream starts a Lambda; an outside system that sends messages to a topic or queue of the modeled system publishes to or writes_to it, and one that consumes them reads_from it, as a partner sending to an SNS topic or reading an SQS queue; an http_operation, rpc_operation, or async_operation reads_from or writes_to the table, collection, or bucket it touches, as an API Gateway route or AppSync resolver reads a DynamoDB table or writes an S3 bucket; a page depends_on a shared library; a DynamoDB, MongoDB, Firestore, or Cosmos DB table is a collection, with its partition key, sort key, secondary indexes, and stream recorded under data.collection.keys; and an async_operation names its message transport (sqs, sns, eventbridge, kinesis, kafka, dynamodb_stream, iot, websocket, webhook, or other) in data.async_operation.transport.
-Some vocabulary is gated: a graph using it needs a publisher that admits the capability. The cloud backend shapes need relationship.event_triggers (for a collection stream), relationship.resource_triggers, relationship.system_messaging, relationship.operation_resources, relationship.page_library, data.collection.keys, and data.async_operation.transport; an identity_provider node needs node_type.identity_provider, and an authorizes edge needs relationship.authorizes.
+A local project may declare its own node and relation types in its `sdlc-definitions/` folder; before modeling it, run `sdlc workspace definitions` to list them. Where a declared type names exactly what the code shows, use it rather than a looser built-in path; use a built-in type for everything else; when neither fits, draft a definition for the project's owners to review. Never drop a relationship or record it only in a description because no type fits.
+A local project may also declare fields a built-in node type lacks, such as a queue's visibility timeout, in a fields definition under `sdlc-definitions/fields/`; a node of a type the definition lists carries them in its data under `content_fields`, keyed by the definition id, as the `definition_hash` it pins and its values. Prefer a built-in field when one fits, and declare fields rather than writing such a fact into a label or description. A graph holding declared fields needs `sdlc` 0.211.0 or newer, and hosted graphs cannot hold declared fields yet. A definition file copied unchanged from another project is the same version only where that project declares the same namespace.
+Model a serverless cloud backend with these shapes: a queue, topic, table, or collection whose events start a function executes that function (or an `async_operation`), as an SQS event source mapping, an SNS subscription, or a DynamoDB stream starts a Lambda; an outside system that sends messages to a topic or queue of the modeled system `publishes` to or `writes_to` it, and one that consumes them `reads_from` it, as a partner sending to an SNS topic or reading an SQS queue; an `http_operation`, `rpc_operation`, or `async_operation` `reads_from` or `writes_to` the table, collection, or bucket it touches, as an API Gateway route or AppSync resolver reads a DynamoDB table or writes an S3 bucket; a page `depends_on` a shared library; a DynamoDB, MongoDB, Firestore, or Cosmos DB table is a collection, with its partition key, sort key, secondary indexes, and stream recorded under `data.collection.keys`; and an `async_operation` names its message transport (`sqs`, `sns`, `eventbridge`, `kinesis`, `kafka`, `dynamodb_stream`, `iot`, `websocket`, `webhook`, or `other`) in `data.async_operation.transport`.
+Some vocabulary is gated: a graph using it needs a publisher that admits the capability. The cloud backend shapes need `relationship.event_triggers` (for a collection stream), `relationship.resource_triggers`, `relationship.system_messaging`, `relationship.operation_resources`, `relationship.page_library`, `data.collection.keys`, and `data.async_operation.transport`; an `identity_provider` node needs `node_type.identity_provider`, and an `authorizes` edge needs `relationship.authorizes`.
 Treat the canonical graph examples as conceptual guidance, not writable payload schemas; the minimal data blocks in the reference's node type sections are valid data.
 
 ## Canonical examples
 
 Section ID: `examples` (examples)
 
-The structured schema_summary includes product/story, UI/API/data, and asynchronous messaging examples.
+The structured `schema_summary` includes product/story, UI/API/data, and asynchronous messaging examples.
 Each example uses stable node identities, explicit hierarchy, canonical relationship tokens, and a short semantic explanation.
 
 ## Publication boundary
@@ -53,10 +53,10 @@ node, edge, path, path_relation, tag
 
 Section ID: `schema.node-types` (node_type)
 
-actor: A distinct user, role, or external system that interacts with the product; for an external system, actor.actor_kind is external_system.
-product: A durable product boundary that organizes user-recognizable features. Its kind is shipped (the default) for what the organization delivers, or internal for how it operates, such as its development workflow.
+actor: A distinct user, role, or external system that interacts with the product; for an external system, `actor.actor_kind` is `external_system`.
+product: A durable product boundary that organizes user-recognizable features. Its `kind` is `shipped` (the default) for what the organization delivers, or `internal` for how it operates, such as its development workflow.
 feature: A user-recognizable product capability that owns concrete stories.
-system: A product or module boundary that owns goals and their structural implementation; system.external is true for an outside system the product integrates with.
+system: A product or module boundary that owns goals and their structural implementation; `system.external` is true for an outside system the product integrates with.
 goal: A desired outcome that one or more actors care about within a system.
 story: A user story that decomposes product intent into a concrete flow of steps.
 start: The single entry point of a story flow.
@@ -66,14 +66,14 @@ end: A terminal outcome for a story path.
 context: A top-level architecture boundary that organizes major structural subsystems.
 container: A deployable C4 unit such as an application, service, UI, or datastore.
 workload: A runtime execution unit such as a process, function, or orchestrated container.
-database: A logical datastore boundary that groups related tables or collections; database.type is its engine: postgresql, mysql, mongodb, neo4j, influxdb, dynamodb, elasticsearch, or other.
+database: A logical datastore boundary that groups related tables or collections; `database.type` is its engine: `postgresql`, `mysql`, `mongodb`, `neo4j`, `influxdb`, `dynamodb`, `elasticsearch`, or `other`.
 object_store: A logical storage boundary for files, media, backups, or blob objects.
 message_broker: A logical asynchronous messaging boundary that owns topics and queues.
 cache: A logical cache boundary for transient, derived, or edge-cached data.
 website: A public or internal web user-interface surface.
 app: An installed mobile or desktop client that is not served as a website, with its platform, framework, and distribution.
 library: A reusable code package other code depends on and that is not deployed on its own, first-party or from a registry in any ecosystem, with its optional package name, ecosystem, version, and license. A library, component or function that calls a container whose operations are not modeled uses that container; once they are, the component or function inside the library uses each operation instead, since a library has no edge to an operation.
-identity_provider: A service that holds user identities and signs people or machines in, such as a Cognito user pool, an Auth0 tenant, or a single sign-on directory, with optional provider and kind as free text. The code that calls it uses it; it authorizes the operations whose tokens it checks, or the api_gateway guarding every route; it executes the functions its sign-up and sign-in hooks run; it depends_on another identity_provider it federates sign-in to, such as a corporate SAML directory.
+identity_provider: A service that holds user identities and signs people or machines in, such as a Cognito user pool, an Auth0 tenant, or a single sign-on directory, with optional `provider` and `kind` as free text. The code that calls it uses it; it authorizes the operations whose tokens it checks, or the `api_gateway` guarding every route; it executes the functions its sign-up and sign-in hooks run; it `depends_on` another `identity_provider` it federates sign-in to, such as a corporate SAML directory.
 api_gateway: An API ingress boundary in front of downstream services or containers.
 table: A relational table inside a logical database boundary. A DynamoDB, MongoDB, Firestore or Cosmos DB table is a collection.
 collection: A NoSQL key-value or document collection inside a database boundary, such as a DynamoDB table, a MongoDB or Firestore collection, or a Cosmos DB container.
@@ -84,17 +84,17 @@ component: An internal code or module boundary inside a container, website, app,
 page: An individual screen or view within a website or an app.
 ui_component_definition: A reusable visual component, layout, or page-template definition without executable behavior.
 ui_frame: A designed screen, state, or flow-step artifact shown to users.
-function: A callable unit of behavior with typed input, output, and error signatures. function.signatures is required but may be an empty list ([]) when the signatures are not known; a function uses the http_operation, rpc_operation or async_operation it calls.
-http_operation: An HTTP operation contract identified by method, path, and operation semantics; the method any is a catch-all route that takes every method, such as API Gateway ANY.
+function: A callable unit of behavior with typed input, output, and error signatures. `function.signatures` is required but may be an empty list ([]) when the signatures are not known; a function uses the `http_operation`, `rpc_operation` or `async_operation` it calls.
+http_operation: An HTTP operation contract identified by method, path, and operation semantics; the method `any` is a catch-all route that takes every method, such as API Gateway ANY.
 async_operation: An asynchronous operation contract identified by action and messaging semantics.
 rpc_operation: A non-REST operation contract (gRPC method, GraphQL root field, tRPC procedure, JSON-RPC method, SOAP operation, or Thrift method) identified by protocol, service, and name.
 job: Background work started by a schedule, an operator, or a workflow, with its trigger, engine, retry, timeout, and concurrency rules.
 schema: A reusable structured data contract referenced by functions, operations, or other schemas.
 code: A concrete source artifact such as a file, module, or snippet linked to a modeled concept.
 team: A group of members that owns work, at the root or under its parent team, with a key unique among teams.
-job_function: A kind of work a member of the organization does, such as Engineering Manager or Reviewer, at the root or under its parent job_function, with a key.
-position: A job in one team, such as Head of Engineering, with a key: it sits under the team, instantiates each job_function it carries, and reports to at most one other position.
-access_role: A named set of actions, such as graph.edit, that grants from a job_function or an access_policy confer.
+job_function: A kind of work a member of the organization does, such as Engineering Manager or Reviewer, at the root or under its parent `job_function`, with a key.
+position: A job in one team, such as Head of Engineering, with a key: it sits under the team, instantiates each `job_function` it carries, and reports to at most one other position.
+access_role: A named set of actions, such as `graph.edit`, that grants from a `job_function` or an `access_policy` confer.
 access_policy: An attribute rule that allows or denies one access role to the members and resources it matches, with a reason.
 slot: A named part a workflow step needs someone to play, such as reviewer or approver, which job functions fill.
 environment: A place the work runs, such as local, staging, or production, with its kind and promotion order.
@@ -103,7 +103,7 @@ environment: A place the work runs, such as local, staging, or production, with 
 
 Section ID: `schema.node-types.actor` (node_type)
 
-A distinct user, role, or external system that interacts with the product; for an external system, actor.actor_kind is external_system.
+A distinct user, role, or external system that interacts with the product; for an external system, `actor.actor_kind` is `external_system`.
 
 Allowed parent types: none; it sits at the top level
 Required fields under data: none
@@ -114,7 +114,7 @@ Optional values: actor.actor_kind (one of: person, team, organization, external_
 
 Section ID: `schema.node-types.product` (node_type)
 
-A durable product boundary that organizes user-recognizable features. Its kind is shipped (the default) for what the organization delivers, or internal for how it operates, such as its development workflow.
+A durable product boundary that organizes user-recognizable features. Its `kind` is `shipped` (the default) for what the organization delivers, or `internal` for how it operates, such as its development workflow.
 
 Allowed parent types: none; it sits at the top level
 Required fields under data: none
@@ -134,7 +134,7 @@ Required fields under data: none
 
 Section ID: `schema.node-types.system` (node_type)
 
-A product or module boundary that owns goals and their structural implementation; system.external is true for an outside system the product integrates with.
+A product or module boundary that owns goals and their structural implementation; `system.external` is true for an outside system the product integrates with.
 
 Allowed parent types: none; it sits at the top level
 Required fields under data: none
@@ -236,7 +236,7 @@ Required fields under data: none
 
 Section ID: `schema.node-types.database` (node_type)
 
-A logical datastore boundary that groups related tables or collections; database.type is its engine: postgresql, mysql, mongodb, neo4j, influxdb, dynamodb, elasticsearch, or other.
+A logical datastore boundary that groups related tables or collections; `database.type` is its engine: `postgresql`, `mysql`, `mongodb`, `neo4j`, `influxdb`, `dynamodb`, `elasticsearch`, or `other`.
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: database.type (one of: postgresql, mysql, mongodb, neo4j, influxdb, dynamodb, elasticsearch, other)
@@ -313,7 +313,7 @@ Optional fields under data: library.package_name (string); library.ecosystem (st
 
 Section ID: `schema.node-types.identity_provider` (node_type)
 
-A service that holds user identities and signs people or machines in, such as a Cognito user pool, an Auth0 tenant, or a single sign-on directory, with optional provider and kind as free text. The code that calls it uses it; it authorizes the operations whose tokens it checks, or the api_gateway guarding every route; it executes the functions its sign-up and sign-in hooks run; it depends_on another identity_provider it federates sign-in to, such as a corporate SAML directory.
+A service that holds user identities and signs people or machines in, such as a Cognito user pool, an Auth0 tenant, or a single sign-on directory, with optional `provider` and `kind` as free text. The code that calls it uses it; it authorizes the operations whose tokens it checks, or the `api_gateway` guarding every route; it executes the functions its sign-up and sign-in hooks run; it `depends_on` another `identity_provider` it federates sign-in to, such as a corporate SAML directory.
 
 Allowed parent types: context (or none, at the top level)
 Required fields under data: none
@@ -431,7 +431,7 @@ Minimal valid data: {"label":"Orders list","ui_frame":{"name":"Orders list","rol
 
 Section ID: `schema.node-types.function` (node_type)
 
-A callable unit of behavior with typed input, output, and error signatures. function.signatures is required but may be an empty list ([]) when the signatures are not known; a function uses the http_operation, rpc_operation or async_operation it calls.
+A callable unit of behavior with typed input, output, and error signatures. `function.signatures` is required but may be an empty list ([]) when the signatures are not known; a function uses the `http_operation`, `rpc_operation` or `async_operation` it calls.
 
 Allowed parent types: container, workload, website, app, library, database, api_gateway, page, component, ui_component_definition, ui_frame, http_operation, async_operation, rpc_operation, job (or none, at the top level)
 Required fields under data: function.name; function.signatures
@@ -443,7 +443,7 @@ Minimal valid data: {"label":"createOrder","function":{"name":"createOrder","sig
 
 Section ID: `schema.node-types.http_operation` (node_type)
 
-An HTTP operation contract identified by method, path, and operation semantics; the method any is a catch-all route that takes every method, such as API Gateway ANY.
+An HTTP operation contract identified by method, path, and operation semantics; the method `any` is a catch-all route that takes every method, such as API Gateway ANY.
 
 Allowed parent types: api_gateway, website, app, container, workload, page, ui_component_definition, ui_frame, component (or none, at the top level)
 Required fields under data: http_operation.name
@@ -529,7 +529,7 @@ Minimal valid data: {"label":"Platform","team":{"key":"platform"}}
 
 Section ID: `schema.node-types.job_function` (node_type)
 
-A kind of work a member of the organization does, such as Engineering Manager or Reviewer, at the root or under its parent job_function, with a key.
+A kind of work a member of the organization does, such as Engineering Manager or Reviewer, at the root or under its parent `job_function`, with a key.
 
 Allowed parent types: job_function (or none, at the top level)
 Required fields under data: label; job_function.key
@@ -541,7 +541,7 @@ Minimal valid data: {"label":"Engineer","job_function":{"key":"engineer"}}
 
 Section ID: `schema.node-types.position` (node_type)
 
-A job in one team, such as Head of Engineering, with a key: it sits under the team, instantiates each job_function it carries, and reports to at most one other position.
+A job in one team, such as Head of Engineering, with a key: it sits under the team, instantiates each `job_function` it carries, and reports to at most one other position.
 
 Allowed parent types: team (a parent is required)
 Required fields under data: label; position.key
@@ -552,7 +552,7 @@ Minimal valid data: {"label":"Platform engineer","position":{"key":"platform_eng
 
 Section ID: `schema.node-types.access_role` (node_type)
 
-A named set of actions, such as graph.edit, that grants from a job_function or an access_policy confer.
+A named set of actions, such as `graph.edit`, that grants from a `job_function` or an `access_policy` confer.
 
 Allowed parent types: none; it sits at the top level
 Required fields under data: label; access_role.key; access_role.actions
@@ -615,13 +615,13 @@ publishes: The source emits messages or events to the target topic or queue.
 foreign_keys_to: A relational table contains a foreign-key reference to the target table.
 schema_ref: The source uses the target schema as a structured data contract.
 imports: The source has a build-time dependency on the target reusable artifact.
-journey_continuation: After the source story's outcome (an end node), the actor continues with a different story (its start node); journeys are named by a story's journey_entry label.
-available_on: The source story must be doable on the target surface (a website, app, plugin or CLI component, API gateway, or a page or operation for part of one); order says the order surfaces are built in, and deferred marks a surface required later. It says required, not built: implements says built.
-instantiates: The source position carries the target job_function; a position carries one or more.
+journey_continuation: After the source story's outcome (an `end` node), the actor continues with a different story (its `start` node); journeys are named by a story's `journey_entry` label.
+available_on: The source story must be doable on the target surface (a website, app, plugin or CLI component, API gateway, or a page or operation for part of one); `order` says the order surfaces are built in, and `deferred` marks a surface required later. It says required, not built: `implements` says built.
+instantiates: The source position carries the target `job_function`; a position carries one or more.
 reports_to: The source position reports to the target position, in any team; a position reports to at most one, and never in a loop.
 dotted_line_to: The source position also answers to the target position, which is not the one it reports to; it gives no authority.
-fills: Holders of the source job_function perform the target workflow slot.
-grants: The source job_function or access_policy confers the target access_role. A grant from a job_function names its scope (team, team_subtree, org, or none); an access_policy has exactly one grant, with no scope.
+fills: Holders of the source `job_function` perform the target workflow slot.
+grants: The source `job_function` or `access_policy` confers the target `access_role`. A grant from a `job_function` names its scope (`team`, `team_subtree`, `org`, or `none`); an `access_policy` has exactly one grant, with no scope.
 authorizes: The source identity provider, or a custom authorizer, checks who is calling before the target runs: one route, or every route of a gateway, as a Cognito user pool or a Lambda authorizer guards a route.
 
 ## Relationship type: interacts
@@ -941,7 +941,7 @@ Allowed node pairs (source -> targets):
 
 Section ID: `schema.relationship-types.journey_continuation` (relationship_type)
 
-After the source story's outcome (an end node), the actor continues with a different story (its start node); journeys are named by a story's journey_entry label.
+After the source story's outcome (an `end` node), the actor continues with a different story (its `start` node); journeys are named by a story's `journey_entry` label.
 
 Allowed node pairs (source -> targets):
 - end -> start
@@ -950,7 +950,7 @@ Allowed node pairs (source -> targets):
 
 Section ID: `schema.relationship-types.available_on` (relationship_type)
 
-The source story must be doable on the target surface (a website, app, plugin or CLI component, API gateway, or a page or operation for part of one); order says the order surfaces are built in, and deferred marks a surface required later. It says required, not built: implements says built.
+The source story must be doable on the target surface (a website, app, plugin or CLI component, API gateway, or a page or operation for part of one); `order` says the order surfaces are built in, and `deferred` marks a surface required later. It says required, not built: `implements` says built.
 
 Allowed node pairs (source -> targets):
 - story -> website, app, api_gateway, component, page, ui_component_definition, function, http_operation, async_operation, rpc_operation
@@ -959,7 +959,7 @@ Allowed node pairs (source -> targets):
 
 Section ID: `schema.relationship-types.instantiates` (relationship_type)
 
-The source position carries the target job_function; a position carries one or more.
+The source position carries the target `job_function`; a position carries one or more.
 
 Allowed node pairs (source -> targets):
 - position -> job_function
@@ -986,7 +986,7 @@ Allowed node pairs (source -> targets):
 
 Section ID: `schema.relationship-types.fills` (relationship_type)
 
-Holders of the source job_function perform the target workflow slot.
+Holders of the source `job_function` perform the target workflow slot.
 
 Allowed node pairs (source -> targets):
 - job_function -> slot
@@ -995,7 +995,7 @@ Allowed node pairs (source -> targets):
 
 Section ID: `schema.relationship-types.grants` (relationship_type)
 
-The source job_function or access_policy confers the target access_role. A grant from a job_function names its scope (team, team_subtree, org, or none); an access_policy has exactly one grant, with no scope.
+The source `job_function` or `access_policy` confers the target `access_role`. A grant from a `job_function` names its scope (`team`, `team_subtree`, `org`, or `none`); an `access_policy` has exactly one grant, with no scope.
 
 Allowed node pairs (source -> targets):
 - job_function -> access_role

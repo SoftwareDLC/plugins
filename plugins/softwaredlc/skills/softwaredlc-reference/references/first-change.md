@@ -39,7 +39,7 @@ Section ID: `join` (workflow)
 Section ID: `branch` (workflow)
 
 1. Open the project. The graph editor opens on main.
-2. In the editor’s toolbar, open the Target Branch selector and type a short name for your change, such as add-checkout-story. Choose the row Create Target Branch "add-checkout-story".
+2. In the editor’s toolbar, open the Target Branch selector and type a short name for your change, such as `add-checkout-story`. Choose the row Create Target Branch "add-checkout-story".
 3. The editor opens your new branch. A branch starts from the branch you have open, so create it while main is open.
 
 ## 3. Make one small change
