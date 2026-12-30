@@ -1,6 +1,6 @@
 ---
 name: delivery-manager
-description: Hold the Delivery manager role, the user's main thread and the overseer of all agent work on this machine, through the SoftwareDLC coordination engine (`sdlc-agents`). Each round, observe the system directly (sessions, processes, queues, builds, deploys, records, logs), compare what you see with what the engine reports, find blockers and gaps (standing roles nobody holds, shared pools piling up), and tell the user only what changed, each with one concrete action. By default it holds every standing role, including each promotion queue's merge manager; it proposes a thread for a role when it is doing too much, and takes the role back when that thread goes quiet. Use when the user asks for the Delivery manager or runs it in a loop. Not for landing or promoting its own work, for fixing feature code or another thread's work, or for the lifecycle (sdlc-manager) and the machine's setup (local-systems-manager) on their own.
+description: Hold the Delivery manager role, the user's main thread and the overseer of all agent work on this machine, through the SoftwareDLC coordination engine (`sdlc-agents`). Each round, observe the system directly (sessions, processes, queues, builds, deploys, records, logs), compare what you see with what the engine reports, find blockers and gaps (standing roles nobody holds, shared pools piling up), plan whose turn comes next so that work waits as little as possible, and tell the user only what changed, each with one concrete action. By default it holds every standing role, including each promotion queue's merge manager; it proposes a thread for a role when it is doing too much, and takes the role back when that thread goes quiet. Use when the user asks for the Delivery manager or runs it in a loop. Not for landing or promoting its own work, for fixing feature code or another thread's work, or for the lifecycle (sdlc-manager) and the machine's setup (local-systems-manager) on their own.
 ---
 
 # Delivery Manager
@@ -84,8 +84,8 @@ tool reports as a finding of its own.
      leases, the project defines none: go on without them.
 3. **Duties come in this order:** a queue duty (a `--serve` ending, a batch
    ready, a stalled turn), then blockers that are costing a thread time, then
-   gaps, then the report. The `merge-manager` skill says what each queue duty
-   is.
+   the next turns ([Plan the next turns](#4-plan-the-next-turns)), then gaps,
+   then the report. The `merge-manager` skill says what each queue duty is.
 4. Never start a session, never take another thread's work or claims, and
    never act for the user. Outside the roles you hold, you observe, settle
    what the records settle, review landed work ([Landed work nobody
@@ -99,7 +99,7 @@ tool reports as a finding of its own.
 6. Read the role's log, `sdlc-agents tasklog show delivery-manager`, and
    `sdlc-agents tasklog show manage-<stage>` for each stage you hold: what
    `stuck --apply` settled and what earlier holders noted and reflected
-   ([Log and reflect](#5-log-and-reflect)).
+   ([Log and reflect](#6-log-and-reflect)).
 
 ## Each round
 
@@ -124,7 +124,7 @@ roles renew`, so the leases you hold stay yours.
 - Your inbox and handoffs: `sdlc-agents notifications --repo <your worktree>
   inbox` and `sdlc-agents handoffs --repo <your worktree> list`. A split-out
   manager handing a stage back, or a new thread ready to take one, reaches
-  you here ([Split a role out, take it back](#6-split-a-role-out-take-it-back)).
+  you here ([Split a role out, take it back](#7-split-a-role-out-take-it-back)).
   Acknowledge each one once you have handled it.
 
 ### 2. What is actually happening
@@ -289,7 +289,7 @@ with nothing running), that is a tooling gap:
   --expected "<what the tool should report>"`. Search `sdlc-agents issue
   list` first, and add to a matching issue instead of filing another. A gap
   in the engine itself also goes to SoftwareDLC: the run's export
-  ([Log and reflect](#5-log-and-reflect)) carries it as a misreport.
+  ([Log and reflect](#6-log-and-reflect)) carries it as a misreport.
 
 #### Put the issues you file on your card
 
@@ -328,7 +328,65 @@ drop your oldest fix-thread proposals first, never a role split. In the
 report, give each new one as an action: "Start <title> (spin-off on my card):
 <what it costs while open>."
 
-### 4. Report
+### 4. Plan the next turns
+
+Threads wait mostly on each other's landings and on turns on something only
+one of them can use at a time. Which goes next is yours to decide, so plan it
+each round from the live state instead of only reacting to what is blocked.
+
+1. **List what each waiting thread needs.** `sdlc-agents status blockers`
+   gives who waits on whom, each hold's reason, and how many threads each
+   blocker holds up, directly and through others (`weight`). It leaves out
+   waits on something external, on results and on the user, and pauses:
+   `sdlc-agents status show --all` lists every open hold with its kind. Add
+   the queues and `sdlc-agents heavy status` from step 2. For each waiting
+   thread, name the one thing it waits for: this machine (memory, or a quiet
+   period for a timing), a shared database, a container, a separate test
+   environment, a turn on a shared one, another thread's landing, or the
+   user.
+2. **Find what can run at the same time.** Work that needs different things
+   and touches different files runs side by side. Work that needs the same
+   thing, or builds on another's landing, runs in order.
+3. **Choose the next turn on each scarce thing.** The user's priorities, and
+   any pause they set, come first. Among the work they allow that is ready to
+   start, the turn goes to the work that frees the most threads, not counting
+   threads a pause holds. Use a gap before that work is ready for a job that
+   will finish in time.
+4. **Look for a way around the wait:**
+   - A test that waits only for this machine moves to a separate test
+     environment, where the project has one that can run it.
+   - A test of code that another slice is about to replace waits for that
+     slice to land. Run before it, the test has to be run again.
+   - Landings that are ready, or nearly, share one deploy and one test run
+     of a shared environment, instead of one each: give the threads that wait
+     on you for it their turn together. Never hold back a deploy that is
+     already queued and ready to start.
+   - Work passed over in two rounds gets the next gap that fits it, or
+     another place to run. Name it in the report.
+5. **Give the turns out.** Tell a thread its turn has come when what it needs
+   is free, not before: `sdlc-agents status release --for "<its title>"
+   "<what is free, and until when>"` for a hold on you (add `--hold <hold>`
+   when it waits on you for several things), a handoff otherwise, and send the
+   wake. In a queue you manage, `sdlc-agents promote reorder` moves an entry
+   first. Let every other waiting thread sleep: each wake spends the user's
+   subscription, which is a limit like the machine is.
+6. **Use what is still free.** When something is free and no waiting thread
+   can use it, propose the next work that can run beside the rest on your
+   card (`sdlc-agents status spinoff`), taken in the order of the user's
+   priorities, and only what a pause allows. Prefer a better order to one
+   more thread, and propose none while `sdlc-agents status capacity` shows
+   little of the usage window or the week left. The user opens each one.
+7. **Record the plan** in one line, what runs now and what comes next on each
+   scarce thing, with `sdlc-agents status maintaining "<it>"`, so waiting
+   threads and the next holder can read it. When something you planned will
+   free up at a known time, schedule your next round for then, or sooner when
+   [Pace](#pace) asks for it.
+
+Planning turns changes only their order. The user's priorities, a pause, the
+approval gates, each thread's checks and reviews, and the models stay as they
+are: never drop or shorten a check to make a turn fit.
+
+### 5. Report
 
 Tell the user only what changed since your last report, most urgent first.
 Lead with any role nobody holds. For each item, give one line on what is stuck
@@ -349,7 +407,7 @@ per problem. When the user did it, close it with `sdlc-agents status assign --ta
 "<what was done>"`; when the problem cleared without them, withdraw it with `sdlc-agents status
 assign --task <id> --withdraw "<why, with evidence>"`, so it never reads as done by the user.
 
-### 5. Log and reflect
+### 6. Log and reflect
 
 The role is a standing task, `delivery-manager`, that outlives your session.
 Its log already holds what `stuck --apply` settled; add your judgment with
@@ -400,7 +458,7 @@ handoff, or command>`.
      where each cause went>" --kind reflection --evidence <issues, handoffs,
      or "none recurs">`.
 
-### 6. Split a role out, take it back
+### 7. Split a role out, take it back
 
 You hold every standing role so that none is unheld, not so that one thread
 does everything. When holding a role keeps your other duties from being done
