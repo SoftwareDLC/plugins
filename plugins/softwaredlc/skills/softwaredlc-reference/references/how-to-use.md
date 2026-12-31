@@ -35,7 +35,7 @@ Section ID: `hosted-app` (workflow)
 4. Model your system in the graph editor: the products, features and stories it serves, its architecture, APIs, data and screens, connected by typed relationships.
 5. Work on a branch: create one for a change, make your edits, and commit them. The built-in AI assistant can answer questions and draft edits on the branch for you to review; it spends AI credits, which the organization buys separately from Platform.
 6. Compare the branch with its base, open a pull request, get it approved, and merge it. The pull request keeps the reasoning behind the change.
-Your first change (/docs/first-change) walks through each click, from the invitation to the merge.
+Your first change (/docs/first-change) walks through each click, from creating your account to the merge.
 
 ## On your own machine with the sdlc command line
 
@@ -143,7 +143,7 @@ Another agent: add the address above as a remote MCP server that signs in with O
 Section ID: `if-refused` (boundaries)
 
 No account: the hosted steps need a SoftwareDLC account; sign up at /signup. The sdlc command line on your own machine needs none.
-No access to a project, or only read access: project permissions decide who may read, comment, write, manage or administer a project, and a seat alone grants none. Ask an owner or admin of the organization for the access you need. Approving and closing a pull request need write access. Merging with Fast-Forward needs write access too, or manage if the branch’s rules ask for it; Merge Commit always needs manage access.
+No access or read access only: project permissions decide who may read, comment, write, manage or administer a project, and a seat alone grants none. Ask an owner or admin of the organization for the access you need. Approving and closing a pull request need write access. Merging with Fast-Forward needs write access too, or manage if the branch’s rules ask for it; Merge Commit always needs manage access.
 An invitation that says “This invitation was sent before your account existed, so it cannot be accepted yet”: the organization cannot send that address a new invitation or reissue this one yet. Ask an owner or admin of the organization to email support@softwaredlc.com, naming the organization and your account’s email address.
 “The merge took too long and was stopped, so nothing was merged.”: the merge reached its time limit, which a very large change can do, and nothing changed on main. Try again, and if it keeps happening, email support@softwaredlc.com.
 “Nothing was merged: the pull request comparison is not ready yet”: the comparison is still loading. Wait for it to finish, then merge again.

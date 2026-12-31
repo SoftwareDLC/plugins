@@ -3,14 +3,14 @@
 
 Reference ID: `first-change` · Version: 2026-12-03 · Topics: workflow
 
-Take one small change through the hosted app, click by click: join an organization, create a branch, edit the graph, open a pull request, have it approved, and merge it into main.
+Take one small change through the hosted app, click by click: create your account and join an organization, create a branch, edit the graph, open a pull request, have it approved, and merge it into main.
 
 ## Six steps to a merged change
 
 Section ID: `six-steps` (workflow)
 
-One small change, from invitation to main. Choose a step to go to its clicks.
-1. Join the organization: Accept your invitation
+One small change, from a new account to main. Choose a step to go to its clicks.
+1. Create your account and join: Confirm your email, then accept your invitation
 2. Create a branch: Start it from main
 3. Make one small change: Edit, save and commit
 4. Open a pull request: From your branch into main
@@ -26,13 +26,14 @@ Ask an owner or admin of the organization for write access to the project. Ask f
 Someone else with write access reviews and approves your pull request in step 5.
 If a step is refused, the last section of How to use SoftwareDLC (/docs/how-to-use#if-refused) says why and what to do.
 
-## 1. Join the organization
+## 1. Create your account and join
 
 Section ID: `join` (workflow)
 
-1. Open the invitation email and follow its link, “Sign in to review the invitation before accepting it”. After you sign in it opens your Invites page (/invites).
-2. Find the organization’s row and choose Accept. The “Accept invitation?” dialog shows the organization and project permissions you are offered; choose Accept again.
-3. Open your Dashboard (/dashboard) and then the organization. Its Projects page lists the projects you can open.
+1. Create your account at /signup and confirm its email address, before anyone invites you. If you already have an account, start at the next step.
+2. Open the invitation email and follow its link, “Sign in to review the invitation before accepting it”. After you sign in it opens your Invites page (/invites).
+3. Find the organization’s row and choose Accept. The “Accept invitation?” dialog shows the organization and project permissions you are offered; choose Accept again.
+4. Open your Dashboard (/dashboard) and then the organization. Its Projects page lists the projects you can open.
 
 ## 2. Create a branch
 
@@ -72,5 +73,5 @@ An approval holds for this exact comparison. A new commit to either branch makes
 Section ID: `merge` (workflow)
 
 1. In the pull request panel choose Merge, or Git, then Merge Pull Request.
-2. In “Merge Pull Request”, choose Fast-Forward to keep a linear history, or Merge Commit to record an explicit merge commit. Fast-Forward is offered only when the pull request can fast-forward main. Choosing either merges at once.
+2. In “Merge Pull Request”, choose Fast-Forward to keep a linear history, or Merge Commit to record an explicit merge commit. Fast-Forward is offered only when the pull request can fast-forward main. When only Merge Commit is offered, you need manage access: ask an owner or admin of the organization for it. Choosing either merges at once.
 3. The panel shows Merged. Open main to see your change.

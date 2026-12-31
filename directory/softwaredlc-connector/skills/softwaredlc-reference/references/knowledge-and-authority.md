@@ -1,5 +1,5 @@
 <!-- Generated from the SoftwareDLC public reference corpus. Do not edit. -->
-# Knowledge before authority
+# Access and permissions
 
 Reference ID: `knowledge-and-authority` · Version: 2026-12-03 · Topics: authority, workflow
 
